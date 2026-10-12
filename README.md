@@ -1,12 +1,18 @@
 # Ostadix Pixel 10 Pro integration snapshot
 
-This private, offline directory contains the recovered Ostadix/Gemini Nano
-integration and the separate Gemma 4 E2B LiteRT NPU setup on this Pixel 10 Pro.
-It includes the source, deployed APKs, model weights, native runtime binaries,
-Termux runtime dependencies, host credentials, activation settings and boot
-scripts needed to reconstruct this captured configuration.
+This repository exposes the recovered Ostadix/Gemini Nano integration and
+the separate Gemma 4 E2B LiteRT NPU setup on a Pixel 10 Pro. The reviewable
+service implementation, native host, Android integration and tests are under
+[`source/`](source/README.md). See the [inference path inventory](INFERENCE_PATHS.md)
+for mechanisms, interfaces and evidence boundaries.
 
-The actual files are under `payload/` in their original absolute-path layout.
+The private offline directory on the original device additionally contains
+the `payload/`: deployed APKs, model weights, native runtime binaries, Termux
+runtime dependencies, host credentials, activation settings and boot scripts.
+That large private payload is excluded from GitHub; a clone contains source
+and packaging tools, and cannot restore the device by itself.
+
+The restoration payload uses the original absolute-path layout under `payload/`.
 `manifest.json` records every file's SHA-256, size, owner, mode, group and source.
 `packages.json` identifies the installed APK versions. `settings.json` contains
 the integration's activation values. No chat history, jobs, live service PIDs
@@ -14,7 +20,14 @@ or ordinary user conversations were captured.
 
 The payload has 20,021 files and 12,416,608,235 logical bytes (about 11.6 GiB).
 See `VALIDATION.json` for the checks performed and `LOCATIONS.md` for the
-original Android paths.
+original Android paths. Smaller [group inventories](inventory/groups.json),
+[NPU inventory](inventory/npu.json) and [Nano inventory](inventory/nano.json)
+allow inspection without reading the entire 10 MB manifest.
+
+`SOURCE_MANIFEST.json` records each exported source file's original location,
+size and SHA-256. `export_source.py` copies code from the verified local
+snapshot; it never reads live credentials or changes deployed code. The source
+export and its tests are distinct from the original snapshot validation.
 
 ## Use
 
@@ -115,10 +128,11 @@ create this snapshot.
 
 This directory contains private HTTPS credentials, local signing material and
 framework configuration. Keep it private. Its directory permissions are 0700.
-Git tracks the packaging tools, inventory and documentation; `payload/` is
+Git tracks the service source, packaging tools, inventory and documentation; `payload/` is
 excluded to keep private assets and multi-gigabyte models out of ordinary Git
 operations. A Git clone alone is incomplete: transport the entire directory or
-the self-extracting export. No remote repository was created or published.
+the self-extracting export. The source repository is published privately as
+[`lostadi/pixelforge`](https://github.com/lostadi/pixelforge).
 
 The minimal ABX reader in `capture.py` follows Android's typed binary XML
 format, including its unsigned-short byte-array length, documented in the

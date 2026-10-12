@@ -1,0 +1,71 @@
+{
+  "group": "private-config",
+  "files": [
+    {
+      "path": "/data/data/com.termux/files/home/.config/ostadix/gemini/host.json",
+      "type": "file",
+      "bytes": 430,
+      "sha256": "b4d4adc476a38f9b2bb07b585592c79e2cd2ef82b21e5165d2b04b3b0b1a0683"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/.config/ostadix/gemini/host.crt",
+      "type": "file",
+      "bytes": 1135,
+      "sha256": "a27242149038fbbde1085b21dd5a00da0a72782342e2b28da847abc38bf8cdf9"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/.config/ostadix/gemini/host.key",
+      "type": "file",
+      "bytes": 1704,
+      "sha256": "232953b56cd245d74c6000d64eda5f4b1e43b7bc87fbfd491f7bf0c650137b70"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/.android/debug.keystore",
+      "type": "file",
+      "bytes": 2666,
+      "sha256": "ef5a0727dd33f36424029a9576ec71ca37cee06a64867d19b09b30816726f9f5"
+    },
+    {
+      "path": "/data/data/org.ostadix.terminal/files/ostadix-mcp-host.json",
+      "type": "file",
+      "bytes": 182,
+      "sha256": "e4532938b3ccccab58140d6d673c59499d280c956991e65a0b3b379dbfcaa46c"
+    },
+    {
+      "path": "/data/adb/service.d/40-ostadix-assistant.sh",
+      "type": "file",
+      "bytes": 1048,
+      "sha256": "8658084d77825323b88e391affba588e4d9fe5dff7885bf06a1679f073c1bc9b"
+    },
+    {
+      "path": "/data/adb/service.d/82-ostadix-npu-optimizer.sh",
+      "type": "file",
+      "bytes": 536,
+      "sha256": "15680bfa0a890e78bb03061ab588f95c1b4e5e3352e4b459f5f886407af40ade"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/.termux/boot/70-ostadix-local",
+      "type": "file",
+      "bytes": 303,
+      "sha256": "dc3ab45addefe688766f854c7fcedda253dd7608905e021cacb408e66163a216"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/.local/state/ostadix-voice-local/optimizer/config.json",
+      "type": "file",
+      "bytes": 57,
+      "sha256": "074546802f89fafa382a3665eb15d8a5f395e446eae4e142f6789b313e6a1bfb"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/.local/state/ostadix-voice-local/service.json",
+      "type": "file",
+      "bytes": 63,
+      "sha256": "acab3ec87e92366709e656db8e5a43b539d66963ebe96243f5af833f6c1dd6f5"
+    },
+    {
+      "path": "/data/adb/ostadix-optimizer/guardian.py",
+      "type": "file",
+      "bytes": 12174,
+      "sha256": "f3a7959fbf61258ec87f1bbc8abd20b8bad3da7ba1f405c378505b71e3cd60d3"
+    }
+  ]
+}

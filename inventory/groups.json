@@ -1,0 +1,71 @@
+{
+  "captured_at": "2026-10-12T18:49:39Z",
+  "total_files": 20021,
+  "total_bytes": 12416608235,
+  "groups": {
+    "ostadix": {
+      "files": 2333,
+      "bytes": 1272085746
+    },
+    "android-build": {
+      "files": 51,
+      "bytes": 25361317
+    },
+    "voice-source": {
+      "files": 182,
+      "bytes": 1842264
+    },
+    "npu": {
+      "files": 83,
+      "bytes": 3318045217
+    },
+    "voice-pair": {
+      "files": 1922,
+      "bytes": 137220359
+    },
+    "nano": {
+      "files": 192,
+      "bytes": 5747409116
+    },
+    "private-config": {
+      "files": 11,
+      "bytes": 20298
+    },
+    "assistant-host": {
+      "files": 3,
+      "bytes": 15319
+    },
+    "launchers": {
+      "files": 6,
+      "bytes": 38020664
+    },
+    "root-module": {
+      "files": 9,
+      "bytes": 20654
+    },
+    "vector": {
+      "files": 16,
+      "bytes": 15414195
+    },
+    "framework-state": {
+      "files": 1,
+      "bytes": 94208
+    },
+    "android-apk": {
+      "files": 17,
+      "bytes": 659575412
+    },
+    "android-native": {
+      "files": 35,
+      "bytes": 83771552
+    },
+    "platform-reference": {
+      "files": 2,
+      "bytes": 19577
+    },
+    "termux-runtime": {
+      "files": 15158,
+      "bytes": 1117692337
+    }
+  }
+}

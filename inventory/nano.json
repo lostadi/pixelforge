@@ -1,0 +1,1157 @@
+{
+  "group": "nano",
+  "files": [
+    {
+      "path": "/data/data/com.google.android.aicore/files/ostadix-nano-probe/manifest.json",
+      "type": "file",
+      "bytes": 59018,
+      "sha256": "5dd774487e735328c5c274968f8bae1eec5864e367bb8bddb7889866c545aec9"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/audio_adapter-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 6442880,
+      "sha256": "c06fe2d23e15cc55972370a294e9bce63e1d7bb6ae674f0faee11c928fa74aae"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/audio_feature-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 3677760,
+      "sha256": "54f657f07494a28038575990134526c1fadd4d803ac1ce8bb976c45c92f90fe3"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/audio_kqv_1x12x12-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 399232,
+      "sha256": "a5c1bbd4658261213fbc63abf1f70d0c92d78c5e39e067f84b3b5599db60bfc8"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/audio_layer_0-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 18188032,
+      "sha256": "40dd1ad5b0211858bb7a47d37882d391288df604ea2fd7e7838885934987ca3b"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/audio_layer_1-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 32764672,
+      "sha256": "63ff084d6ba645d583ab7d20bfc11d330cece4dec4a19e711ecc652b280e9d4f"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/audio_layer_10-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 32764736,
+      "sha256": "72e9746fed089c31aac3355362337623478304e6b47de32bd1cfe631a0f3e8b1"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/audio_layer_11-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 32764736,
+      "sha256": "8644fb545f81c280a874e5f23d015c8eec6997c3e6c3142c32d0b1210e0f9033"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/audio_layer_12-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 14697152,
+      "sha256": "df3275d1d83378a6208d3d3286e3136046ab8d3b99a633da655af6fb3160a2b1"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/audio_layer_2-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 32764672,
+      "sha256": "3184ed5d812f855e8e058016fa5f1b7099f2df479ddfacba8db33f93a16b3ba8"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/audio_layer_3-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 32764672,
+      "sha256": "e26a4185628ce6206edcefe233daf8337d1ecec70a540c646a72d7d0b1038319"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/audio_layer_4-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 32764672,
+      "sha256": "490ece67f90addda9995bc00d532d7ee7b2040bba5953e17565dc28ff2db1f66"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/audio_layer_5-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 32764672,
+      "sha256": "7e44e2ffa97e9889b5b003bc3011c4bd15370c1b95d16bdf6ee4e912791765e1"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/audio_layer_6-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 32764672,
+      "sha256": "0051204c3d3ac68b0453077e441623b3ccdb638e1b4eadb3a8a6e0cc4c5c1b33"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/audio_layer_7-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 32764672,
+      "sha256": "72b1ef43d38a1099b861ac98d19b088952cc13d1978cfa4e12ccc1b5ecc0e6d3"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/audio_layer_8-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 32764672,
+      "sha256": "654740c51643c03009a17c5ed0aa8655e79218fe1cc9ddfa76ae9e3e660ffc25"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/audio_layer_9-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 32764672,
+      "sha256": "5e3eafb81f007975d5f1e57111a9f23e84d8811b6e6e4c25491484cac684402d"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/checkpoint.binarypb",
+      "type": "file",
+      "bytes": 4683648,
+      "sha256": "50f79aa10d36bf5f9d81e9dcec1d0aeef83ffeaea8662c7d9b5b17cc87c80291"
+    },
+    {
+      "path": "/data/data/com.google.android.aicore/files/ostadix-nano-probe/config-audio-disabled.binarypb",
+      "type": "file",
+      "bytes": 1618,
+      "sha256": "60ebe6ed7768ea588b24993ae7ecd1229cef3dd70459e294167b72a678a8adff"
+    },
+    {
+      "path": "/data/data/com.google.android.aicore/files/ostadix-nano-probe/raw-factory/cross_layer_0-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 122470720,
+      "sha256": "d4accd72d0b4e94dedb3234e74e8cfafd3e4a88dfd8fb027bd0d8141e4893a95"
+    },
+    {
+      "path": "/data/data/com.google.android.aicore/files/ostadix-nano-probe/raw-factory/cross_layer_1-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 122470464,
+      "sha256": "3db78f3248f692cdde6152ee5364ae20c4444420733f8ba8754b50cd62047226"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_10-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 67000768,
+      "sha256": "097e18f46da6566c1e8f73e213978196aac43a5d92adebf9c7c91940d13245b8"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_11-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 67000576,
+      "sha256": "a5a85c8849b44de87e2f90d527542526661cce401e08965a07074ccdab9f4275"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_12-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 67000576,
+      "sha256": "3a166e6de5af39673404d3976dffe3cd26660ab3ce31e04c93a8554dc1a9c2eb"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_13-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 67000640,
+      "sha256": "f6ae4afc0875aadf7a918b0eb958d8e32bcde6eb7c930ae6ca2e7171a54efd6c"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_14-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 67000704,
+      "sha256": "ea7507794307d7e1212585785ef5d07c8cd9605a8faa17c55256866da49afe37"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_15-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 67000704,
+      "sha256": "c8336ebfb7709dd35ef0aa01b5dacba9e7cd445537aa86c61f6242bce2572e87"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_16-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 67000704,
+      "sha256": "3de4db0a077bba58ce2701f693754a88affbdb9a0f415dd06579ed5550c98cf8"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_17-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 67000640,
+      "sha256": "1490cae6d8fc352522e6036d64b539d02ee32f51dbaef20f6343249abe316d4f"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_18-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 67000768,
+      "sha256": "e7073b68c69ef9bfc8d25eaced07cab8250492b71f34329abb365cb9c321e4dc"
+    },
+    {
+      "path": "/data/data/com.google.android.aicore/files/ostadix-nano-probe/raw-factory/cross_layer_2-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 122470720,
+      "sha256": "b373bb0e4d532868cece952d40fb05b05d334e9e0b811662d6926ff06990ccca"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_20-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 65563584,
+      "sha256": "61986303fff7678e942406eb126839cfb8ec67cef28da5d29d3038abc31a0ba9"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_21-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 65563584,
+      "sha256": "6456a5a7757e24329e80c735561988771932f366c7f2d9f715a5da7f041b42bc"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_22-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 65563648,
+      "sha256": "ee46c846759239eefa60c8e169ff9f815c6d7875d77eb3139404296d2c53f768"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_23-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 65563648,
+      "sha256": "9f779c4bd9271c6ea9638250f115f614371993455f983e5c588bce7602e87f41"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_25-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 67000576,
+      "sha256": "e90167d709f921c0a17a5583d647c7d0a45733221afc55217efd95601c2d0c46"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_26-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 67000768,
+      "sha256": "d0051049fcd887ae599b5540782e57cdfbc9b4b3244c4ac3798fc174a615956a"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_27-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 67000640,
+      "sha256": "fb39d0c88632ee623c36f6d6ea8c3db5a6e3a5f7a063ccc043d13665359dca9b"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_28-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 67000576,
+      "sha256": "b18dfac93e5b0e9850049fb06c1eefef5535dd4e0e1236bea8e892f46ed50f05"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_29-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 67000704,
+      "sha256": "04aca9cba269fbf04be795d222856fc89a9c35549e20c04bc655cca83c7f58d0"
+    },
+    {
+      "path": "/data/data/com.google.android.aicore/files/ostadix-nano-probe/raw-factory/cross_layer_3-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 122470464,
+      "sha256": "bd12153b62fd1fbc8a0f4d61d4b39633a438f42ca0862030e352473318e823ea"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_30-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 67000640,
+      "sha256": "14fdef4c9874dafb1d2ce1611ee46c31b027850b2b4747edd76c905544e1bc13"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_31-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 67000704,
+      "sha256": "94d0958334420936aa51e84e14f393857b5060a4864f5a2c205736a14872ae0e"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_32-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 67000640,
+      "sha256": "a4066037af357c9d700f4f92fde2b85bf1f01105f1ae2d558aa705c453e8440e"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/cross_layer_33-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 67000576,
+      "sha256": "d4d7863070bbbf03cf5c7430ef44cee538135afb8a8ec312c44830eba922b7a0"
+    },
+    {
+      "path": "/data/data/com.google.android.aicore/files/ostadix-nano-probe/raw-factory/cross_layer_4-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 122470720,
+      "sha256": "588a4fd547204f08c4c8bbae32400313361cf97f3b906383978031f94d0d73ff"
+    },
+    {
+      "path": "/data/data/com.google.android.aicore/files/ostadix-nano-probe/raw-factory/cross_layer_5-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 122470464,
+      "sha256": "349d0db4e61cb5541dca79af2758d30bf9aef752f69446d0ff5a8111f2a6a8bb"
+    },
+    {
+      "path": "/data/data/com.google.android.aicore/files/ostadix-nano-probe/raw-factory/cross_layer_6-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 122470720,
+      "sha256": "03daac68cac26c2aefe9e18e8c222f447aa2068b6584088b2520bea38304aa94"
+    },
+    {
+      "path": "/data/data/com.google.android.aicore/files/ostadix-nano-probe/raw-factory/cross_layer_7-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 122470720,
+      "sha256": "92c58812eb57568fadd5b238a227c42deb84d83c06a289033eff439323a4b606"
+    },
+    {
+      "path": "/data/data/com.google.android.aicore/files/ostadix-nano-probe/raw-factory/cross_layer_8-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 122470720,
+      "sha256": "c3a3dbdb0adb8e15b8a622cf3e0ef735f7d1b4f10d216ba747b29a210f25ae76"
+    },
+    {
+      "path": "/data/data/com.google.android.aicore/files/ostadix-nano-probe/raw-factory/cross_layer_9-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 122470720,
+      "sha256": "970fc7b0a5ef90ceda426ed0de1a74460ac8cc7373901cc7f09c1a98da177c3d"
+    },
+    {
+      "path": "/data/data/com.google.android.aicore/files/ostadix-nano-probe/raw-factory/data0",
+      "type": "file",
+      "bytes": 1623212032,
+      "sha256": "aa700fa8616e6d84aee3aab6e7ee3b331c144b46e99f2b41b046a9a5f9fd2efb"
+    },
+    {
+      "path": "/data/data/com.google.android.aicore/files/ostadix-nano-probe/raw-factory/decode_softmax-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 205378304,
+      "sha256": "56cca22152fb05167690101d194092052bd6aa136d14f4364faea2b56685836d"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x1024-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 275648,
+      "sha256": "3800aa0362eca0ab3bb7f3a4190af926b0d4af7651fdf247b76769206af8fd85"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x10240-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 1992512,
+      "sha256": "38697c18225234f4ddc3d881a35c699f20195c6a2edb65e80063c5b9d7c238e6"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x11264-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 2238400,
+      "sha256": "f3471b195d2a508dffe0bdc2f7cd9c03ac44a9a60e5b7a4b0e884f6fcf5d69f8"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x12288-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 2309952,
+      "sha256": "c5587886cdab539e3bf8753f38af41f69c5b903cbe8972d566f7849784beecb5"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x13312-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 2624448,
+      "sha256": "5586f6d7127d53a895a3dd3cb9ea0657057a2e5b80566d7e57138ff2e165ad7f"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x14336-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 2797696,
+      "sha256": "5a6f30eb19dcf755e933b3516acb954ff318bebca60941011fb710ac6cee640a"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x15360-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 2975680,
+      "sha256": "6a38e63d727fabccb6d35129c830b087077cfea428bdf882e84b06e914bb12ac"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x16384-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 3201216,
+      "sha256": "d39356b959f68f5654e43fc767b43694fc2660d80b462701913efe3699ff9598"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x18432-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 3497664,
+      "sha256": "2f8f57c35ce8c4be319d9ff29a8e753266abde3e92cfca47b895769f21e57878"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x2048-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 420544,
+      "sha256": "91e96a999fb44c4ef67bab0273cc54f04f2e9e89902566a257e31b03f3cd4762"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x20480-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 3815424,
+      "sha256": "4809ebdab98ccc0996165aaa5a882de9999ed20600dff18ab11a0a97e3e13955"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x22528-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 4836736,
+      "sha256": "5ef0999fefded8383c082510ecd8763973928b96b177ecfbe48a713c13c59057"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x24576-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 5024256,
+      "sha256": "00cc158e84eb5b2a47b371661da593a47985e6fcd1099628dad75d3e829d61ca"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x256-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 262720,
+      "sha256": "80423e053f48b4c66c1e1531c735082c800809e9e2b08b57d4b60d8c0229274a"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x26624-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 5675776,
+      "sha256": "6a1e221309fcafbd7840e35cc356b02ca331bc48b308db8a49698a76a17e4855"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x28672-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 5934016,
+      "sha256": "2ebaa0fec82c308e6cb8bd893c1dcbbfce1237d1d4c95b1f8d986eaa7b1e6cfd"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x3072-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 556864,
+      "sha256": "f6ae6f1f4eb0e8fe27981517e35a4450e77ca582ead9075d2bd00f1e42280f3f"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x30720-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 6944704,
+      "sha256": "d117d5b777f34a543c000d73bf25a39c9e50bf3bffa2e0e1fbab99bed7b7ca37"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x32768-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 5924480,
+      "sha256": "3c84f8b9363792de9c4ae18a81c0e7f9054a5b35cda7beb32b0695624be7381b"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x4096-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 732992,
+      "sha256": "7c7b896272773bec2689e037d344192bb853cf0742af63882dec79172d8c2386"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x5120-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 902080,
+      "sha256": "bc21c077cbc33d3539138cbc24852381a958d9ce5c809da432e6606de80530d9"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x6144-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 1015232,
+      "sha256": "bcf0ea41ed87ea00891f99495cb930cd625f1dfe06523e3a6791453230e1a387"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x640-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 284800,
+      "sha256": "2276521525a61a4b7208968a9ef80c87858bd2fd8ed060f9f9fee440bd8a1f84"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x7168-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 1214720,
+      "sha256": "4600715a8111d7b74201f97ae77fd587095d1aff8372dec017ceb71cfc0f80b9"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x8192-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 1487040,
+      "sha256": "65c7d50a134d48c5a2ebd71164844020294b54c0e9d58afad88f78d77a09f222"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x128x9216-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 1826048,
+      "sha256": "87258d443e170569c0a3bc26a2fa18c71c503d299ccd0d8b594ca39690194fc2"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x1024-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 213440,
+      "sha256": "6b127a9596213ae26f06c30ff2331daaf59dbddbd287897482bae2217baebabc"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x10240-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 358272,
+      "sha256": "ec25a4473cdb571336c2a6c3dd44a67953cfd550392a741a8dd0264bddba006a"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x11264-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 358592,
+      "sha256": "c2d244044a4369a4b6c2a4d03a6b00c6775d54c17a153bbc93b60cce102122d6"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x12288-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 353088,
+      "sha256": "a96d3dc8b4094c7776a93b10dc46f9083f709738e3e981a9c9fe87851978d134"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x13312-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 376384,
+      "sha256": "de2d9a381609786358d057ea5bcfe07b164242b90256de99333e7831874d5442"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x14336-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 382976,
+      "sha256": "3c9960bda0bb38db8df65a79d17950929878742f944bb6bb2f807e391d17ea7b"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x15360-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 420160,
+      "sha256": "b5f05f8a9e7fa043196137f1569bdfd42c3f1ff57424d1ce58e6a1d7a902714b"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x16384-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 380672,
+      "sha256": "fe7d2eb30e0ebb61ff029da447cc4e85f25add5d25891a2e7552908243ca8238"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x18432-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 442176,
+      "sha256": "2ed5483c30e5e7a86fe4ba26690eff00e44eca96b2d0af277f9daa0990af352c"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x2048-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 245568,
+      "sha256": "9448901582b14f36ed21eefab84d0397b5347ee8e6210b49ec0af80b4dc07c91"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x20480-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 506816,
+      "sha256": "2e5b50d5a8c61681c487570a09531163bbe9689fbcb9d0c43e7de34f180b8926"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x22528-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 541504,
+      "sha256": "0cbadce02f7099d3e5616bbc1d25cf68d3c02b8bbbc131273500230fe6b97436"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x24576-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 490048,
+      "sha256": "4e1f83dd63234d30df12c6b201a1ffd6f8ec4539e162f2bf364b0b0030fa38d2"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x256-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 212288,
+      "sha256": "36cbda6b8b543c45884bd6ae3040e85a64d274e69a466bd3ccd11c97c00c3a17"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x26624-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 515456,
+      "sha256": "78644799a650ffb30bf353a018d2171e64effd59786cd643dc4e0750363c7dc6"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x28672-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 532032,
+      "sha256": "7fd11d6ac9daceb622eff9c0ed7256a2f3a9f72877648df8fd1d57089945d3f0"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x3072-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 246336,
+      "sha256": "f4a7c1066f2bbc71997efe1d69f91d1e7e4308e1cfcf304ff29a0b32314b78af"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x30720-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 590272,
+      "sha256": "0ff2ca26e1bcf94239cc13e874ebff31209cab1379da6097c24774f58b8c0839"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x32768-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 558016,
+      "sha256": "fe0be6072cf0db79d7b4ae1c6810a223830cd8d71d8d1ad411a730dbf7b1e603"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x4096-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 254272,
+      "sha256": "dcaa4517cbfe939e4d6cdafe3454724a4d039110837f50ac742e3e3bfdc21be7"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x512-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 212480,
+      "sha256": "30e3f3c18cf4f2194761565d5f283a1b997f2784a099748ab4d1038cfaa25b15"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x5120-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 295232,
+      "sha256": "116dfcb9bec995170b4def6e8a6f4c42871e80c8be5aaf858b428e329c5b4c53"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x6144-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 302272,
+      "sha256": "38f399f91981816cf0ec89221ca0bddd932762cea15b3a58bbb23f496c480cd6"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x7168-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 299520,
+      "sha256": "4f8324b64d9f44ff23ea63c415c5a90189d15457b565634aeed5f8dc0442f8bb"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x8192-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 341568,
+      "sha256": "a59b672fef5cc3f1537a383574f4e8b958b7ff2e7676c8c18d9005591f4ebcb2"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x1x9216-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 328640,
+      "sha256": "cacedabc5c2c3458f256299e3ad4045add73312343679e7ef9a6eb8c5edc11f3"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x1024-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 283904,
+      "sha256": "24a7e2e87760769fbf5e125dfdf2e7f89b1a990571364911bf8a2a0e573074db"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x10240-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 2119488,
+      "sha256": "87b1633546fc87b071fe16bb706173fc2fce80552558beacf7615961c12c2af5"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x11264-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 2348992,
+      "sha256": "6e191ae3a013cef65d8f881bf764a7a2c50da6be4220589992c64e23b587ff80"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x12288-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 2400320,
+      "sha256": "043bbe9271a4f7b37d87af2d540a7fe48bcec437147df79b7b7be8efb3a038f2"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x13312-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 2750528,
+      "sha256": "d81f540e5349844f8618896b97b6f1ed2564316de16fa1002e306ed32b2c8c84"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x14336-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 3013504,
+      "sha256": "84cc7312b23c95206392c54190226733f08741d2e3624502885f805455147d3d"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x15360-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 3124544,
+      "sha256": "c95a6e243f071ba277df801f9fe1210642a4a76a1873ef1245e294617d17e4ab"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x16384-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 3484160,
+      "sha256": "9048959fca2e42f2ff599221983d66c3e32a2d530ebe941a51eee8196fa57de6"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x18432-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 3618816,
+      "sha256": "f0476a5031b850fad49f66cf82cd852256d1e7721794252eb392d41dc7cfa99e"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x2048-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 294080,
+      "sha256": "2cca72cd0109dcf5924d534b1cc1671f140dab9b6b4d4f45ed0b0856b650f624"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x20480-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 4027776,
+      "sha256": "3b04f914d88eae0a938e818b37990aab022551e06eda4aedf81d3866a59322cc"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x22528-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 5003328,
+      "sha256": "c128376bd59dd3f01d7b99b62af959ec6ef42d47bad1bcbca448b5792433f3e2"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x24576-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 5189440,
+      "sha256": "a427d65d71ecfdc3a68e9b123c4ad5ae171ef9df8343c691870723e91c6f334a"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x256-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 266624,
+      "sha256": "f88d1cdb1d9feaa820672be8616f0160ecfdb323dd46961e386e6773ca1ea87c"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x26624-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 5924160,
+      "sha256": "504c5d42598dd8d1eed1db627dd0f2822322822a6e8875e51be61354562fb2cc"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x28672-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 6266112,
+      "sha256": "b976212bce5ae870ce313e16c9d58d742371b27ee4640b9704f6729768d13688"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x3072-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 613952,
+      "sha256": "4ce586d52efac198215a9c704b94456ad604e2e7988a26d568563932d34fda75"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x30720-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 7188224,
+      "sha256": "729a0e8cd69444df337b8bc59f92be10bbcc5c0219154b730dc937945fe4a275"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x32768-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 7046016,
+      "sha256": "f045dc34e0b2af72329fb0c52bc2777303fa4409827c8dc8fa620df146c9a0f1"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x4096-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 771264,
+      "sha256": "c2db7c882203d24dec51459291e50e147d6eba1cfdd7bce7b33198291ff605cf"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x5120-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 934272,
+      "sha256": "b32e1e6c8798469fea9bbd3922025df3c90d54e9131d58bde296f521acfc15ad"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x6144-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 1091904,
+      "sha256": "96b6e017344e6b80116340d419e0683d7687b914a25bc195b3593f3f0861407e"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x640-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 306496,
+      "sha256": "d1459d0b3f612d25fec95aad42f839820c5e67882236520bf8838b842f5e8e42"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x7168-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 1269312,
+      "sha256": "700ca088025f02c817d75854bfb4637b90426a785175fe312933377b63307629"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x8192-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 1631616,
+      "sha256": "1cf39b28c020f502f66fca026d38d0c01c73f510dce35e18e369e2024efec24a"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x32x9216-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 1969472,
+      "sha256": "87a7b17ed79ad4276adc87a169de20da03519233eac7ca32622699e38da9f511"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x1024-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 268992,
+      "sha256": "0c6d3d819058682e06d181b705cbaa148c0f85984b9c4175d74801ebee1e8ccc"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x10240-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 2065472,
+      "sha256": "d3889fdb66d7b45dcbfc9dd35b1c0377635035b02e99d259b4eec90e70fbb8f1"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x11264-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 2295872,
+      "sha256": "0104d0d1e58641a7073da7ff88d8af73ef9a2e75e313181344b2182928e705f1"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x12288-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 2343040,
+      "sha256": "d56b48a3d1fe00c04607b26576e42bab594ac7b9c5b42cdac99d040ac8db2cc8"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x13312-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 2639936,
+      "sha256": "4eb856d52d0c50fcbb5866be901d624d117431d072d6907544916605c6d375f2"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x14336-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 2690176,
+      "sha256": "ae80948ca863c1ed231dbd3925bb0f387c1e7872ed627301bf06f94c1a741007"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x15360-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 3051456,
+      "sha256": "972086b56e7e1c6f20b94db6ed136afc8dad4a49f2b89c8f924fa359d40700d5"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x16384-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 2900352,
+      "sha256": "f1be69fe31b1db16825d73f41bb3071f8d96e97c09ee7e0fccf473e4d4451150"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x18432-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 3535424,
+      "sha256": "7decfd2cc7b34a18a57ee5dd00ae00935481ca2ef92590dfdab88bd9e9ede362"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x2048-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 272576,
+      "sha256": "d17086c2b24f11f422429117fb1d9d4c677303dc38f369a97f062bbf72bce532"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x20480-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 3828800,
+      "sha256": "5f027694c5ecbe3587e89a88605c6c3674d510bea34eecadf178246fa7474166"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x22528-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 4904064,
+      "sha256": "0546d1666db0bbb02dce6a6e3775cb8cfe616137da4ab0567559b79ae16765ee"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x24576-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 5081152,
+      "sha256": "8dfdff38e767922692ac1a658ad50feb919e3b1af610a49bfbd5a1ffb6fae0e2"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x256-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 251456,
+      "sha256": "6ed27dcbc37b42e28212e8df88400a99b72b43ea953292272c9c275e7c62a488"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x26624-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 5722240,
+      "sha256": "a7097b0f2e86a09e20c9d8b62b821d92e449f04fd87081dee5a1a24ed2713e05"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x28672-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 5968512,
+      "sha256": "e6895c7a05108167dd135493cfd7afbcf9a5b4dd895da4f55428b7da6afa5c96"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x3072-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 273536,
+      "sha256": "ad4ce2d24f64d4cf9947f423078b234bb9e59d1d263d7796e8fbe10176de8e17"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x30720-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 7004288,
+      "sha256": "7cf0dac275fcba5096fae643530366aeac42f40d13d8e186ee87ef79dfa9d358"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x32768-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 6340928,
+      "sha256": "e54a20cb07b1fc9d9fcf25cb010168f3c00e471b38b06c5764898827e4364259"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x4096-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 285568,
+      "sha256": "8c76ae9037013438d1dea4957b4c6fda46de385befbffc68cdcf42e68c14021a"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x5120-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 325248,
+      "sha256": "cacc80b0a8371da07f32b9771e48cb8732b42c54cd4e54a58cd08e862cf74494"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x6144-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 328768,
+      "sha256": "97a306ddc83d2901f57557793cd81bf2ecfaed870d15c81bac067ba659da5f6d"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x640-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 251456,
+      "sha256": "d6ba7bd2a666b5ace3b97bf4aaee367e4e4f5c508dfe77d3a1543f09dfa4a5bb"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x7168-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 335808,
+      "sha256": "9ab74624dc099e45fb5ee20ecada18e0a98aa98c5a7e22a7c57580fb0567ce9f"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x8192-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 374464,
+      "sha256": "af129da5e5557d65912cee04a7842c7a2ec4e9fa62ca1571e0565832dfffc695"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x4x9216-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 1924096,
+      "sha256": "25624e995977f052be7ff745eecf29f3d7d7e97b615162ac50054ebd5e469509"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x1024-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 256896,
+      "sha256": "db04c5e3f2091b9706b82697991316a0d59d0be66fdafef3cc801dc2d9b2dfb9"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x10240-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 2305152,
+      "sha256": "1eb59a0a015ac0f3f3e83d857c884691045f2fc9e4cf9c5c24930484fd8534d0"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x11264-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 2556544,
+      "sha256": "53d05a8ddde423a6701e3ba4c6ae06d00e6526f17e062148ef85fae6b4bef5b8"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x12288-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 2630592,
+      "sha256": "0095e811f24ae4e0a5882ac61280a39cbacc1c5ad8be2580672b960d4177d076"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x13312-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 2951552,
+      "sha256": "054360d27c84a66f377fac97878782092360472b9ac7b22e48a6a86da19c556c"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x14336-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 3110016,
+      "sha256": "a053d07265a93e65ac9ceab714ac5d9c7c15801fd8a57fa9a5baaeb80a59a6d2"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x15360-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 3411264,
+      "sha256": "23e3f0bcd1aebe711c253680e43e4119a515d14615e0ea9fa27ddd4f9e9d52e8"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x16384-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 3553664,
+      "sha256": "943513836e27e4d27c05c1e63c25cbf01ebeb127b4d525e4377f904239875d0a"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x18432-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 3969792,
+      "sha256": "446ae8ef46cffdb78c9e389ca405cc9c425d6ac092ada9ba2891c179b5c80000"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x2048-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 280256,
+      "sha256": "73c047b31ff7e722d766f298e3d57f14dbc332cf7c238a8f43645bbae32fded4"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x20480-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 4309952,
+      "sha256": "552ebc89848868df52f957d4c814620e9ba9eb3fd01962c7dc146791f2cf06c7"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x22528-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 5433152,
+      "sha256": "f76a7dc85c1c49c729725cc0547e3bf81f34c18f3241d13dbaaada7e5e0df579"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x24576-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 5658752,
+      "sha256": "5cd21acf7fb123248dd8511a0d56d084c067d0f772985d83568a200903c32d7a"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x256-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 261184,
+      "sha256": "65dbadca8876f3a3cd13977792fe83c2c8b29d676dc364814113e1a95cb65d8e"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x26624-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 6346752,
+      "sha256": "3c6fb12c0cd42e3d637cf08492a138ab0fa67689ee00560bd179033ace8ceb24"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x28672-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 6641088,
+      "sha256": "9626c5e9ba552c40a77dac34625c1cf1331bcbf97550ac9727f15ce4b1dcb75f"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x3072-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 284672,
+      "sha256": "10e2919b2720bfcb46bdbfeb9550394bd1488e6b3a16a2f1a82a0ca275e2d1ab"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x30720-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 7724416,
+      "sha256": "13bf535ca359db070d0cae2284cb3d9fa07a4ba369c1edaefbb7f088f69d48a7"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x32768-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 7355520,
+      "sha256": "092587e24b49169dac3e6f0d6bbbf622994b14f71784cdc252352c371de9c0aa"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x4096-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 837248,
+      "sha256": "a05dea6f8838d3e05dbb62691c56f77020ea5927ec80a550d9129ff69e7bb588"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x5120-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 1016704,
+      "sha256": "370b82529dd853f17d791d5b6725427eaec5b727cdd10d83a7dd90be6129dc6f"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x6144-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 1199232,
+      "sha256": "040565890ac7b0f6dcc8889ccf36beb34f4b84948e3942c0975d627505cab37e"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x640-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 256896,
+      "sha256": "b765303fc845abb85152c60aa7474a41dd3d451d66a9a5908faaaa96300710c3"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x7168-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 1380864,
+      "sha256": "92d61b24d1dd7101254f367beaae772c7934967acfba739ee43b63d87a581474"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x8192-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 1781312,
+      "sha256": "ec1f3b418060da27bd75a7baad9b1cead63b4230e8f7865057a872fc0087bdb9"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/dot_attention_global_1x8x9216-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 2138944,
+      "sha256": "bd36366d18ba0c7dd4d9d6d7b29846096d45b0607af52836acb52f1d10057d04"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/image_adaptor-custom_op.tflite",
+      "type": "file",
+      "bytes": 8506304,
+      "sha256": "a5efed7a0b6e0821d23ea5d1451af792a9fedc2a36a34e8053b9ecaaef95e362"
+    },
+    {
+      "path": "/data/data/com.google.android.aicore/files/ostadix-nano-probe/raw-factory/image_encoder-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 196892864,
+      "sha256": "68a1cb5b950be0f48ac8741c3c59d4c684d3ad38380cd89abad60ca62ae4fc64"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/ple_proj-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 64208896,
+      "sha256": "d6a2d7a7c61b19648f6400c763edc4fecbd6c988525c8eecaf0271c853fc538c"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/post_attn_19-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 59433728,
+      "sha256": "ba0b50e792dfb6754093d6bf36eed1e05eaaa18217336d2f309111cc9c5d6291"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/post_attn_24-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 58427520,
+      "sha256": "f3f44b9f7f4a9d504162993be384b4e13390b1518f69fe78f3d90ab691fb6963"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/post_attn_34-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 72473920,
+      "sha256": "57102faf9b4f91f71cd9a45d94b46a84014f214893e226e2ce1663d3b15e1394"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/pre_attn_0-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 20985792,
+      "sha256": "5f9d6e152ab1f172b896664cfed4b54b6110463b435dfdd94deef0699b55c363"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/pre_attn_20-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 20985984,
+      "sha256": "74d58aaf1422920363e3ce989a2aac1f1a9d66154124fc3db60178e9bce79686"
+    },
+    {
+      "path": "/data/local/tmp/ostadix-nano-rebuild-20260917/model/edgetpu_gem3_it_final_20250505_opt_with_audio_20250525_buenos_dvfs/pre_attn_25-graph-custom_op.tflite",
+      "type": "file",
+      "bytes": 20985984,
+      "sha256": "43cc0bb64eaeaa046c8570be466633a4a2e2b3a1d82d7615a489fa503506ec46"
+    }
+  ]
+}

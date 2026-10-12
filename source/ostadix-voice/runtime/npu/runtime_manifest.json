@@ -1,0 +1,110 @@
+{
+  "artifacts": [
+    {
+      "file": "litert_lm_c_api-0.1.0.zip",
+      "url": "https://github.com/google-ai-edge/LiteRT-LM/releases/download/v0.16.0/litert_lm_c_api-0.1.0.zip",
+      "bytes": 161599098,
+      "sha256": "f0f3ae7b5730af783d1f018f7ad9a8de20c25fedf01af4e35fc11d4382246f7d"
+    },
+    {
+      "file": "litert_npu_runtime_libraries-2.1.6.zip",
+      "url": "https://github.com/google-ai-edge/LiteRT/releases/download/v2.1.6/litert_npu_runtime_libraries.zip",
+      "bytes": 982686,
+      "sha256": "98aabbdce8607f6dc6ab7cb92217326eef24a8c97b973b69e62bd0ce14b7495b"
+    },
+    {
+      "file": "litert_npu_runtime_libraries-2.2.0.zip",
+      "url": "https://github.com/google-ai-edge/LiteRT/releases/download/v2.2.0/litert_npu_runtime_libraries.zip",
+      "bytes": 1023229,
+      "sha256": "b4c8380df3e9652677dbb93a5aad4499eb756a9b7d9651a9baacb122faadbf0d"
+    }
+  ],
+  "lm_release": "v0.16.0",
+  "c_api_version": "0.1.0",
+  "lm_litert_source_commit": "0ff28117f1cb5556d0e015bf80b773f74e2bee51",
+  "dispatch_candidate": "2.2.0",
+  "dispatch_candidate_abi_bytes": 56,
+  "dispatch_candidate_api_version": "0.1.0",
+  "dispatch_candidate_vendor": "Google",
+  "excluded_dispatch": "2.1.6: actual model run failed Unsupported dispatch runtime version",
+  "verified": [
+    "Android arm64 C API dlopen",
+    "NPU settings accepted",
+    "tiny C host --probe works as UID10402 with normal Termux SELinux context",
+    "2.1.6 dispatch GetApi and GetVendorId succeed",
+    "2.2.0 dispatch API56/vendorGoogle queried; published CAPI disassembly expects matching offsets",
+    "Normal Termux UID/context vendor library dlopen and key THR symbols require process-local /vendor/lib64 in LD_LIBRARY_PATH",
+    "Resident protocol self-test passed under UID10402/Termux SELinux context",
+    "Gemma 4 E2B Tensor G5 model loaded as ordinary Termux UID10402 and Android app SELinux context",
+    "Successful NPU inference produced 5; corresponding TPU inference_count advanced 3 to 6 to 9 via the vendor Tachyon service",
+    "Identical model with vendor library search path omitted failed engine creation and produced no answer",
+    "Modern Conversation API Gemma4 templating and thinking disabled produce arithmetic, prose and exact-word answers through one resident NPU engine",
+    "Same engine PID21490 answered three requests spanning 30 seconds idle; supervisor recovered to PID22491 after deliberate owned-engine exit and answered another request",
+    "Production NPU profile activated; no automatic CPU fallback",
+    "363 Python tests ran under ordinary Termux UID10402/context: 362 passed, 1 Android hardlink fixture skipped; 6 additional native protocol tests passed",
+    "Installed c opened and quit twice while preserving NPU engine PID22491; installed Termux Boot resume hook retained that PID"
+  ],
+  "not_verified": [
+    "physical reboot / Android force-stop survival",
+    "sustained thermal, power or battery-life comparison"
+  ],
+  "note": "backend=npu is a runtime request; it does not mean every operation executes on NPU. Preserve logs and correlate successful inference with TPU driver activity.",
+  "lm_litert_source_commit_note": "Source pin is for source tag only; published Android library demonstrably expects newer ABI56.",
+  "binary_abi_evidence": {
+    "api_argument_global": "0x2524ba8",
+    "version_global": "0x2524bb0",
+    "version_offset": 8,
+    "interface_global": "0x2524bc0",
+    "interface_offset": 24
+  },
+  "host_protocol": {
+    "binary": "litert_npu_resident",
+    "argv": [
+      "MODEL",
+      "DISPATCH_DIR",
+      "MAX_CONTEXT_TOKENS(default1280)"
+    ],
+    "stdin": "MAX_OUTPUT_TOKENS<TAB>BASE64_UTF8_PROMPT<LF>",
+    "stdout": [
+      "READY<TAB>PID<TAB>INIT_SECONDS",
+      "JSONRESULT<TAB>SECONDS<TAB>COMPLETION_TOKENS(-1=unknown)<TAB>BASE64_JSON",
+      "ERROR<TAB>BASE64_TEXT"
+    ],
+    "constraints": {
+      "output_tokens": [
+        1,
+        512
+      ],
+      "prompt_bytes_max": 24000,
+      "fresh_session_per_request": true,
+      "engine_retained_between_requests": true,
+      "parent_death_signal": "SIGKILL"
+    },
+    "cancel": "Terminate only the owned resident process; reload for the next request.",
+    "context_validation": "Fresh-conversation rendered message (already includes the preface), tokenized natively, plus an 8-token control allowance and maximum output must fit the context.",
+    "conversation_api": "Modern Conversation API with thinkingdisabled; freshconversation perrequest"
+  },
+  "host_sources": {
+    "probe.c": "927f80057ac8e699b4116db234bcdc106a3425194ee4c6beb909ef06f32087e8",
+    "resident.c": "88f7fb5f74d52943565ffc51b2395099a7ee1d6062c650b145f36c44cdc01277",
+    "vendor_probe.c": "12a688e8691be5466759385db4f717181cfc2b0d24e96d93be4734dab6909b29",
+    "litert_npu_probe": "4c29ee4777f86b330e0857e80ba2db4a33eb367a8cde2a621ac1c6a9c7729d56",
+    "litert_npu_resident": "4e8b5dc02b6148af9072c19ec90d1b378f22da3a94ad3bff32892042531915cc",
+    "litert_vendor_probe": "764d29bd63bfabb6da375d722622bf4d72dc6f7911e33c37c75352af5c3437ba"
+  },
+  "loaded_libraries": {
+    "c_api-0.1.0/lib/android_arm64/liblitert-lm.so": "e9cbdddb0f1c693c549e1cde40bf90ad8aaa124d15944d0dd18faaf016dd6938",
+    "dispatch-2.2.0/google_tensor_runtime/src/main/jni/arm64-v8a/libLiteRtDispatch_GoogleTensor.so": "35b59265eb8595a1d28c2f69693b1cad39d1fa4a38c2c18d5d54550d079264ac"
+  },
+  "process_environment": {
+    "LD_LIBRARY_PATH": "<npu-root>/c_api-0.1.0/lib/android_arm64:/vendor/lib64",
+    "LD_PRELOAD": "unset",
+    "scope": "Only owned NPU host process; no global linker or security changes."
+  },
+  "hardware_evidence": "evidence/probe-20261004T070129Z",
+  "failed_control_evidence": "evidence/probe-20261004T065902Z",
+  "persistent_evidence": "evidence/persistent-20261004T072727Z/report.json",
+  "persistent_telemetry": "evidence/service-observation-20261004T072727Z/telemetry.ndjson",
+  "terminal_and_boot_resume_evidence": "evidence/persistent-20261004T072727Z/terminal-and-resume.json",
+  "named_assistant_evidence": "evidence/persistent-20261004T072727Z/named-assistant.json"
+}

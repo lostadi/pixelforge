@@ -1,0 +1,23 @@
+{
+  "group": "assistant-host",
+  "files": [
+    {
+      "path": "/data/local/ostadix-assistant/ostadix_appfunction_host.py",
+      "type": "file",
+      "bytes": 12184,
+      "sha256": "f530424100241817b0e863a028d457228ded1c0edf3cfd15b750d5d46c825262"
+    },
+    {
+      "path": "/data/local/ostadix-assistant/ostadix_appfunction_supervisor.py",
+      "type": "file",
+      "bytes": 2832,
+      "sha256": "e7c4639c15c5bcbcb8d1c8f1d50d5271c84202b2beb1ef10280c10ed4a27911a"
+    },
+    {
+      "path": "/data/local/ostadix-assistant/installed.json",
+      "type": "file",
+      "bytes": 303,
+      "sha256": "cac8d5e0ba8e388158a704463150d533233719e971ab1ee55107b07a861af468"
+    }
+  ]
+}

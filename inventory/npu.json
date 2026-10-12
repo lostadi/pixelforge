@@ -1,0 +1,503 @@
+{
+  "group": "npu",
+  "files": [
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/local-model.json",
+      "type": "file",
+      "bytes": 1290,
+      "sha256": "c9a6ec460754226db2e6a7692890ad4bb974e354978301846e3de157544253e3"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/models/gemma-4-E2B-it_Google_Tensor_G5.litertlm",
+      "type": "file",
+      "bytes": 3113545589,
+      "sha256": "af1082986639ecde7db95d91be6fe54f8b6b458104734c5bafc204e69d6852dc"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/litert_npu_resident",
+      "type": "file",
+      "bytes": 21496,
+      "sha256": "64d337313f376a274e9f1865ae605085abf63e2cf3d1e01f2401cd4fd1bfebaa"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/c_api-0.1.0/lib/android_arm64/liblitert-lm.so",
+      "type": "file",
+      "bytes": 38969328,
+      "sha256": "e9cbdddb0f1c693c549e1cde40bf90ad8aaa124d15944d0dd18faaf016dd6938"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/dispatch-2.2.0/google_tensor_runtime/src/main/jni/arm64-v8a/libLiteRtDispatch_GoogleTensor.so",
+      "type": "file",
+      "bytes": 314624,
+      "sha256": "35b59265eb8595a1d28c2f69693b1cad39d1fa4a38c2c18d5d54550d079264ac"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/litert_lm_c_api-0.1.0.zip",
+      "type": "file",
+      "bytes": 161599098,
+      "sha256": "f0f3ae7b5730af783d1f018f7ad9a8de20c25fedf01af4e35fc11d4382246f7d"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/probe.c",
+      "type": "file",
+      "bytes": 4043,
+      "sha256": "927f80057ac8e699b4116db234bcdc106a3425194ee4c6beb909ef06f32087e8"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/npu_telemetry.py",
+      "type": "file",
+      "bytes": 6952,
+      "sha256": "ad88e0c3179071a112fc874346e6944883d15b08b6026ac3cad3abee1c13d747"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/litert_npu_probe",
+      "type": "file",
+      "bytes": 13736,
+      "sha256": "4c29ee4777f86b330e0857e80ba2db4a33eb367a8cde2a621ac1c6a9c7729d56"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/litert_npu_runtime_libraries-2.2.0.zip",
+      "type": "file",
+      "bytes": 1023229,
+      "sha256": "b4c8380df3e9652677dbb93a5aad4499eb756a9b7d9651a9baacb122faadbf0d"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/litert_npu_runtime_libraries-2.1.6.zip",
+      "type": "file",
+      "bytes": 982686,
+      "sha256": "98aabbdce8607f6dc6ab7cb92217326eef24a8c97b973b69e62bd0ce14b7495b"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/run_instrumented_probe.py",
+      "type": "file",
+      "bytes": 4451,
+      "sha256": "aa0e93f38ea415ca57a68253f48570f9c8076826583e5864526270123e5cf974"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/build_probe.sh",
+      "type": "file",
+      "bytes": 294,
+      "sha256": "7752da176ef4fc40afc9ff72908490b2554276f43f1113a1eb9e7c9ad716ae05"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/runtime_manifest.json",
+      "type": "file",
+      "bytes": 6066,
+      "sha256": "5fd3731662a455064b7bde4661c196134c6bb4d04e9aaee81be59bae9ceb23f4"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/resident.c",
+      "type": "file",
+      "bytes": 12148,
+      "sha256": "7450f032b275e2ce07bda26ec919a3674c61439664de1a5034d979172da69fe3"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/build_resident.sh",
+      "type": "file",
+      "bytes": 300,
+      "sha256": "9bb6729deb8b20bf0a89e1c6c4e08d65b7cf9f3cbcbe5ab7598cf1a98e62824d"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/vendor_probe.c",
+      "type": "file",
+      "bytes": 641,
+      "sha256": "12a688e8691be5466759385db4f717181cfc2b0d24e96d93be4734dab6909b29"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/test_resident_protocol.py",
+      "type": "file",
+      "bytes": 11565,
+      "sha256": "d36ca26fdaafeea999c0f5781833e599281851b03546f2b507674e8ef63f2e70"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/model-profile.json",
+      "type": "file",
+      "bytes": 1290,
+      "sha256": "0db5411cb1525244923af50f41e5546f97674a3643d250a8c022f9c751e14639"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/litert_vendor_probe",
+      "type": "file",
+      "bytes": 7368,
+      "sha256": "764d29bd63bfabb6da375d722622bf4d72dc6f7911e33c37c75352af5c3437ba"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/verify_persistent.py",
+      "type": "file",
+      "bytes": 11845,
+      "sha256": "362f8979a7257d41a81e2ac4b7d688a809511587be6fefefd1dd1a6e764ca620"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/cpu-model-before-npu.json",
+      "type": "file",
+      "bytes": 1004,
+      "sha256": "13eb63de45698578e91ef544f038a81597a0de1f6a6e9b6657fe4cc01abd4052"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/baseline-20261004T065412Z.json",
+      "type": "file",
+      "bytes": 3230,
+      "sha256": "6c956e3ee9075917275c37528c7588f2ee673e7071dc147992b2cd0c56cbdcca"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/persistent-verification.json",
+      "type": "file",
+      "bytes": 2348,
+      "sha256": "a818012c8b24f535c13a96c974f68171dacd84c34e2242158c9f1418083d5fd6"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/probe-20261004T065754Z/stdout.txt",
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/probe-20261004T065754Z/stderr.txt",
+      "type": "file",
+      "bytes": 15555,
+      "sha256": "38971221fa00be5dcf311d74008b39c6e6404df61c63c5e458a0b58ecfa0c57b"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/probe-20261004T065754Z/telemetry.ndjson",
+      "type": "file",
+      "bytes": 8392,
+      "sha256": "69756f52bafdfe5a91de3d10db959a8c3618d630681ebd091ec3a17b0b34a8e5"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/probe-20261004T065754Z/report.json",
+      "type": "file",
+      "bytes": 541,
+      "sha256": "35b7b6b129e6e905f60bdaa3b66cce0d04078fa33dd7c7015636acfcc94acefc"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/probe-20261004T065902Z/stdout.txt",
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/probe-20261004T065902Z/stderr.txt",
+      "type": "file",
+      "bytes": 15971,
+      "sha256": "272c2eab79cdabd5d6b3ebb4955abcd7461443ecf18d5c28e263789b7c2f373a"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/probe-20261004T065902Z/telemetry.ndjson",
+      "type": "file",
+      "bytes": 8236,
+      "sha256": "ef1330e25f968e8a77c505ad288b3ff236bcb10d2f00b088ef92f2524c845a2f"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/probe-20261004T065902Z/report.json",
+      "type": "file",
+      "bytes": 541,
+      "sha256": "fa7019ce52a1a9b1311489031233f85c8fd5ef08a9ea91013f7af0465fa9086d"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/probe-20261004T070129Z/stdout.txt",
+      "type": "file",
+      "bytes": 55,
+      "sha256": "e544be3bb4fe444cfdb8006910c79189e2f99c91c38c5fd1f313679a84ea6b23"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/probe-20261004T070129Z/stderr.txt",
+      "type": "file",
+      "bytes": 8479,
+      "sha256": "2c94843823bf5590c00f989865efb0395ae920d1313c5a7c17ea2cf59194be54"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/probe-20261004T070129Z/telemetry.ndjson",
+      "type": "file",
+      "bytes": 263035,
+      "sha256": "b08330b70068f394ac41317899e5f77dab30ce58d1907886e496c5b3f2bffdd3"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/probe-20261004T070129Z/report.json",
+      "type": "file",
+      "bytes": 541,
+      "sha256": "83c4b45194bcc536b2c3a79b30cb96822ddb553f08e992d434765dacc5bf1fe9"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/persistent-20261004T071339Z/previous-profile.json",
+      "type": "file",
+      "bytes": 1004,
+      "sha256": "13eb63de45698578e91ef544f038a81597a0de1f6a6e9b6657fe4cc01abd4052"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/persistent-20261004T071339Z/report.json",
+      "type": "file",
+      "bytes": 2407,
+      "sha256": "79eaffea302f7c85b1dd04eafe8cf3d1ef7d831f764061923a18344b8ab8e9c1"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/reuse-20261004T071755Z/engine.log",
+      "type": "file",
+      "bytes": 10506,
+      "sha256": "6d4cc1b4692e9c7b05151c0e0502b2cab1e4b8eaa6a6bd6bd08cbc9a23e525bf"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/prompts-20261004T071904Z/engine.log",
+      "type": "file",
+      "bytes": 11184,
+      "sha256": "f3dacd29514810350e452a3ee589f1747ae5adf785c83bda1c037f416079d287"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/prompts-20261004T071904Z/responses.jsonl",
+      "type": "file",
+      "bytes": 1449,
+      "sha256": "d761cd9149b6de8ca2e4e6eb1c9eaf0fc5fc72c8c09ac5a7d89a1419ff7b95bc"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/service-observation-20261004T072457Z/stdout.txt",
+      "type": "file",
+      "bytes": 117,
+      "sha256": "5106d1f72bb280b93d60fc35b4462cbf7e2f6d28e31a20d2e52d7648dbac29a3"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/service-observation-20261004T072457Z/stderr.txt",
+      "type": "file",
+      "bytes": 983,
+      "sha256": "92b3846184a7a6587f6cbdba43b6186dd2ddf2e9c2c1e4677d66207684246880"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/service-observation-20261004T072457Z/telemetry.ndjson",
+      "type": "file",
+      "bytes": 95041,
+      "sha256": "53db9903a3cae173df43ba1246cf575deb2aa976d56de202cc0a487a82443f3f"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/service-observation-20261004T072457Z/report.json",
+      "type": "file",
+      "bytes": 594,
+      "sha256": "524aab2b4ade2e36dec28523bb8c183629c06796f258f42b2b0cf003b5b08c5a"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/persistent-20261004T072457Z/previous-profile.json",
+      "type": "file",
+      "bytes": 1004,
+      "sha256": "13eb63de45698578e91ef544f038a81597a0de1f6a6e9b6657fe4cc01abd4052"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/persistent-20261004T072457Z/report.json",
+      "type": "file",
+      "bytes": 2647,
+      "sha256": "3b61e3854fa064fa937228efcd1b0891e5560a81a3bd98ce256f4c6152d06873"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/persistent-20261004T072457Z/engine-failed.log",
+      "type": "file",
+      "bytes": 7755,
+      "sha256": "539226ab88dc5ddb1da58ddb255de92d6b2c656c97ed3c39fc95933ed4a34a3e"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/service-observation-20261004T072727Z/stdout.txt",
+      "type": "file",
+      "bytes": 1355,
+      "sha256": "7bbd518388fe2837de3e1ca04c1151c1f58ac800e7e4900862391da25e9ceae2"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/service-observation-20261004T072727Z/stderr.txt",
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/service-observation-20261004T072727Z/telemetry.ndjson",
+      "type": "file",
+      "bytes": 510664,
+      "sha256": "e2fc14b85255a103288033abcc5fc66259a5f927e757c28ebd04205dac5b413c"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/service-observation-20261004T072727Z/report.json",
+      "type": "file",
+      "bytes": 603,
+      "sha256": "caace3383a2116775171daac43d2613e33a4267b1e7f65edb1e7571f9f4f0b94"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/persistent-20261004T072727Z/previous-profile.json",
+      "type": "file",
+      "bytes": 1004,
+      "sha256": "13eb63de45698578e91ef544f038a81597a0de1f6a6e9b6657fe4cc01abd4052"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/persistent-20261004T072727Z/engine-final.log",
+      "type": "file",
+      "bytes": 8184,
+      "sha256": "d479af19450a876001b2658b5809f224076b924ebfa26f717e2ef4087093a859"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/persistent-20261004T072727Z/report.json",
+      "type": "file",
+      "bytes": 6570,
+      "sha256": "67110b3de96a77d6c6a08b3555e6da6c0aaec4e9ab11ec40a2236a9a00adb861"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/persistent-20261004T072727Z/engine-before-recovery.log",
+      "type": "file",
+      "bytes": 10162,
+      "sha256": "33c026b83372ddfd40911ebf3b8a89450cafe751d98f0344a340e4054533150a"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/persistent-20261004T072727Z/terminal-and-resume.json",
+      "type": "file",
+      "bytes": 3058,
+      "sha256": "f2d9583c479df9222b8b3b2ea4777af25057146971c3d05629c507c3ed3d2407"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/evidence/persistent-20261004T072727Z/named-assistant.json",
+      "type": "file",
+      "bytes": 4268,
+      "sha256": "996642173896724143dfe4024298dc64a24788be1bc7f82111826382a4edfd8b"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/resident_baseline.c",
+      "type": "file",
+      "bytes": 12008,
+      "sha256": "88f7fb5f74d52943565ffc51b2395099a7ee1d6062c650b145f36c44cdc01277"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/resident_optimized.c",
+      "type": "file",
+      "bytes": 12148,
+      "sha256": "7450f032b275e2ce07bda26ec919a3674c61439664de1a5034d979172da69fe3"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/resident_experiment.c",
+      "type": "file",
+      "bytes": 13476,
+      "sha256": "77ef1b3ac9f65359fc3c77cb7255c2cf781cdafeb252983ad973a286bdda78c3"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/benchmark.py",
+      "type": "file",
+      "bytes": 3169,
+      "sha256": "80c0c58a5d19e4c903101656c098851bc9a2f26bab2870777eea2b053eea20fc"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/experiment.log",
+      "type": "file",
+      "bytes": 11552,
+      "sha256": "fed9d127f6ccc121fee06c4cb0ad756620e26f894b815e82ff65c12895c055c7"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/resident_experiment",
+      "type": "file",
+      "bytes": 22888,
+      "sha256": "3303be55b65dba2a1500ed14a068fe7dd963e3188865df5c1f8acfee8657620f"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/results.json",
+      "type": "file",
+      "bytes": 3919,
+      "sha256": "67f3340a104da7b99292150584062b27151b499e5402f67369c81a5a2d58d064"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/benchmark_constraints.py",
+      "type": "file",
+      "bytes": 3062,
+      "sha256": "0e5754725cfd4fd98d79ec2965b4fdec69981d4408190aa5aeccc3e9bd6f25aa"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/constraint_repeat.log",
+      "type": "file",
+      "bytes": 10098,
+      "sha256": "f7c20d6c9eb5a37bde025f8326f6994635cb46b624218a8a502f9b59b41f5963"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/constraint_repeat.json",
+      "type": "file",
+      "bytes": 3417,
+      "sha256": "2b11bdaac0f4b21e09204011c2c106dda85653a0f16efbe582b3063799399684"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/exact_compute_benchmark.json",
+      "type": "file",
+      "bytes": 297,
+      "sha256": "5ceabdd8f5503a43405b53e9cd1e6d2406a466c3d08836683dd03a4a5da4f8c8"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/litert_npu_resident.baseline",
+      "type": "file",
+      "bytes": 21600,
+      "sha256": "4e8b5dc02b6148af9072c19ec90d1b378f22da3a94ad3bff32892042531915cc"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/local-model.baseline.json",
+      "type": "file",
+      "bytes": 1290,
+      "sha256": "0db5411cb1525244923af50f41e5546f97674a3643d250a8c022f9c751e14639"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/deployment.json",
+      "type": "file",
+      "bytes": 1473,
+      "sha256": "249b526b6a845b99c1571f41240a1bfc00d7ebbf17b5c71f1665b49151421516"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/final_status.json",
+      "type": "file",
+      "bytes": 252,
+      "sha256": "cc00a33f950ee418cf181df269c4e5e44224638c2e0625f13d16a3eedeadffa4"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/production_timings.json",
+      "type": "file",
+      "bytes": 5780,
+      "sha256": "4786cb95b2238162ff51d47ed21f20687d29568c6be04903d0b5e274854efaa0"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/optimizer.before-reuse.py",
+      "type": "file",
+      "bytes": 30676,
+      "sha256": "09d2ce67d32836a6fdd92d5e96dfc995067b29c3d16e043df6242f9e0266aba1"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/replay_reuse.py",
+      "type": "file",
+      "bytes": 2881,
+      "sha256": "de10f17ddc80485b11270a063a46a08533bd028b9cedd2b542f71fb06eb50ad8"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/reuse-replay.json",
+      "type": "file",
+      "bytes": 205604,
+      "sha256": "4d63f22ff96a424032deaac9a01a213465e7b36536a75eef7a3a41894e3f49ed"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/reuse-deployment.json",
+      "type": "file",
+      "bytes": 276,
+      "sha256": "0dc878b13a20e9699a43e4668f199ab3090d93105bac9c67cdc7cd5a5e402213"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/reuse-live-status.json",
+      "type": "file",
+      "bytes": 1331,
+      "sha256": "a8885346ca5fe2fa32b6dec1a860efbb25ae2906c3317a60a80259cc4abe4309"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/agent.before-timeout-removal.py",
+      "type": "file",
+      "bytes": 61990,
+      "sha256": "23b38aa8268fbe80623b36392330624de34477af040b2c82bda6c71a191977e9"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/optimization/reuse-format-fix.json",
+      "type": "file",
+      "bytes": 366,
+      "sha256": "6ac0357d0e3f06ce9af9a7773954b48bda0a9fa2f2a4018e14fc3c620bf5b7b5"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/c_api-0.1.0/include/conversation.h",
+      "type": "file",
+      "bytes": 19267,
+      "sha256": "928f2efd2f89684a11317d7ceb76435707b38c9cd20d8e8c759335e82afaf11f"
+    },
+    {
+      "path": "/data/data/com.termux/files/home/ostadix-voice/runtime/npu/c_api-0.1.0/include/engine.h",
+      "type": "file",
+      "bytes": 49871,
+      "sha256": "e653fb924e5c2e76d7ff629654d4f200f944cf5a0e192d12b75ef048b1997f48"
+    }
+  ]
+}
