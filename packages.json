@@ -1,0 +1,51 @@
+[
+  {
+    "name": "com.google.android.googlequicksearchbox",
+    "codePath": "/data/app/~~g-FdmLyKJjCb-gdT_4nVJQ==/com.google.android.googlequicksearchbox-tZhgLaOJ1dFBVRuYQWRQ6g==",
+    "version": "301817223",
+    "userId": "10191",
+    "sharedUserId": null
+  },
+  {
+    "name": "com.google.android.as",
+    "codePath": "/data/app/~~puLpwros5f9aaMqqSpCBCw==/com.google.android.as-KD2fdNflce92_EKUo54SlQ==",
+    "version": "16964122",
+    "userId": "10201",
+    "sharedUserId": null
+  },
+  {
+    "name": "com.google.android.aicore",
+    "codePath": "/data/app/~~5Xjh88JMHtYlowE2jRJvJw==/com.google.android.aicore-jrEJ_JL5LMaTolx9tNe1UA==",
+    "version": "526925",
+    "userId": "10173",
+    "sharedUserId": null
+  },
+  {
+    "name": "com.google.android.as.oss",
+    "codePath": "/data/app/~~fUVOLT8SH2COHPgsJyt2SQ==/com.google.android.as.oss-puY7sDOka2kdRZ59JPmrbA==",
+    "version": "146817",
+    "userId": "10188",
+    "sharedUserId": null
+  },
+  {
+    "name": "org.ostadix.aicore.extension",
+    "codePath": "/data/app/~~qBdgGmkfCUzaBVGjVIbi5A==/org.ostadix.aicore.extension-dVA3IIRZBg_NVkkGwOlMoQ==",
+    "version": "21",
+    "userId": "10471",
+    "sharedUserId": null
+  },
+  {
+    "name": "org.ostadix.voicebridge",
+    "codePath": "/data/app/~~uy4Nub6O_l9PuKSxVBOQFg==/org.ostadix.voicebridge-ZpvGwQdBwgudMUf9xjKmAw==",
+    "version": "1",
+    "userId": "10349",
+    "sharedUserId": null
+  },
+  {
+    "name": "org.ostadix.terminal",
+    "codePath": "/data/app/~~5Ew4MIpWhbP7DogQgm19Hw==/org.ostadix.terminal-66ipOB93Eu1r5jFQGizjZA==",
+    "version": "11",
+    "userId": "10476",
+    "sharedUserId": null
+  }
+]

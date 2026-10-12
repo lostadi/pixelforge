@@ -1,0 +1,4 @@
+payload/
+__pycache__/
+restore-backups/
+*.run

@@ -1,0 +1,127 @@
+# Ostadix Pixel 10 Pro integration snapshot
+
+This private, offline directory contains the recovered Ostadix/Gemini Nano
+integration and the separate Gemma 4 E2B LiteRT NPU setup on this Pixel 10 Pro.
+It includes the source, deployed APKs, model weights, native runtime binaries,
+Termux runtime dependencies, host credentials, activation settings and boot
+scripts needed to reconstruct this captured configuration.
+
+The actual files are under `payload/` in their original absolute-path layout.
+`manifest.json` records every file's SHA-256, size, owner, mode, group and source.
+`packages.json` identifies the installed APK versions. `settings.json` contains
+the integration's activation values. No chat history, jobs, live service PIDs
+or ordinary user conversations were captured.
+
+The payload has 20,021 files and 12,416,608,235 logical bytes (about 11.6 GiB).
+See `VALIDATION.json` for the checks performed and `LOCATIONS.md` for the
+original Android paths.
+
+## Use
+
+```sh
+sh setup.sh verify
+sh setup.sh unpack /path/to/empty/staging-directory
+sh setup.sh install
+```
+
+`verify` checks the entire offline payload. `unpack` copies files into a staged
+filesystem without touching the installed setup. `install` prints a review-only
+plan. Staging can select a group with `--group npu`, for example.
+
+From an idle **Android root terminal**, after reviewing the plan:
+
+```sh
+sh setup.sh install --apply
+```
+
+Different existing files require the explicit `--overwrite` option. Files
+replaced that way are backed up privately under `restore-backups/`. This is a
+file backup, not a transactional rollback of Android package installation or
+settings. Installation refuses a different firmware, different Google APKs,
+a changed Termux account ID, or live captured service supervisors. It restores
+owned files, installs the Ostadix APKs, merges only the Ostadix extension's
+Vector module/scope, grants result notifications and restores activation.
+It does not automatically reboot. Reboot afterward to reload the hooks.
+
+The current Linux chroot cannot open Android Binder. Verification and staging
+work here; Android package/settings/service operations must run outside it.
+The restoration installer was not applied to this running device.
+
+To start and check the assistant after restoration/reboot:
+
+```sh
+python /data/data/com.termux/files/home/OSTADIX/scripts/ostadix_assistant_service.py start
+python /data/data/com.termux/files/home/OSTADIX/scripts/ostadix_assistant_service.py check
+python /data/data/com.termux/files/home/OSTADIX/scripts/check_assistant_permissions.py --probe-transport
+```
+
+The `check` command executes a harmless new Ostadix computation; it does not
+prove Nano inference. Use `Use Ostadix: compute 17 + 25` in Gemini for an explicit
+local Nano request and inspect Ostadix Results. The independent NPU service uses
+the captured `ostadix-voice/local_service.py` and its Termux Boot resume hook.
+Its original CLI/activation instructions are in the captured voice README.
+
+## Export as one self-extracting file
+
+```sh
+sh setup.sh pack /external/storage/ostadix-pixel.run
+sh /external/storage/ostadix-pixel.run /destination/ostadix-device-bundle
+```
+
+The exported file embeds the whole directory, including the large payload.
+Extraction needs `sh`, `awk`, `tail`, `tar` and gzip support; verification and
+restoration need Python 3. This export uses no download or source checkout.
+Write it to storage with enough room. The device has limited free space, so a
+full second archive was not created locally.
+
+Many large files in this directory are hard links to the captured originals.
+They remain available if an original pathname is removed; modifying either
+linked copy in place changes the shared bytes. Hash verification detects that.
+Copy the complete directory to another filesystem or use `pack` for an
+independent snapshot. `unpack --hardlink` is available for space-efficient
+inspection on the same filesystem; never edit such a staging tree.
+
+## Hardware and portability
+
+This is a reconstruction of this configured, rooted Android device, not a
+generic fresh-phone installer. Android 17, matching Tensor G5 firmware/vendor
+TPU services, compatible Google system apps, an initialized Termux account,
+and the existing KernelSU/Zygisk/Vector boot infrastructure are prerequisites.
+Read-only system partitions are reference information, not installation targets.
+Copied Google APKs are retained for exact comparison; the installer requires
+those same APKs already installed and does not downgrade Google apps.
+Private app ownership is pinned to this device's account IDs.
+The existing Ostadix Android app accounts must retain their captured UIDs;
+this installer does not migrate accounts after app deletion or a factory reset.
+Restoration uses the included compiled artifacts. A complete rebuild from
+source additionally needs the original Android SDK/build tools and Cargo
+dependency cache; those development caches are not included.
+
+The two inference routes are distinct:
+
+* Gemini Nano uses recovered factory assets and Google's installed runtime in
+  the actual AICore process. Its output is used to generate Ostadix programs.
+* Gemma 4 E2B uses the captured Tensor G5 compiled `.litertlm` model, LiteRT-LM
+  C API and GoogleTensor dispatch library from ordinary Termux. Ostadix program
+  execution uses its CPU/native language backends; it is not a claim that the
+  Ostadix compiler itself runs on the TPU.
+
+The original integration reports document successful inference and limits.
+Those historical reports are not fresh validation of inference today. No new
+inference request, physical reboot or full live restoration was performed to
+create this snapshot.
+
+## Privacy and repository transport
+
+This directory contains private HTTPS credentials, local signing material and
+framework configuration. Keep it private. Its directory permissions are 0700.
+Git tracks the packaging tools, inventory and documentation; `payload/` is
+excluded to keep private assets and multi-gigabyte models out of ordinary Git
+operations. A Git clone alone is incomplete: transport the entire directory or
+the self-extracting export. No remote repository was created or published.
+
+The minimal ABX reader in `capture.py` follows Android's typed binary XML
+format, including its unsigned-short byte-array length, documented in the
+[AOSP parser source](https://android.googlesource.com/platform/frameworks/libs/modules-utils/+/refs/heads/main/java/com/android/modules/utils/BinaryXmlPullParser.java).
+It reads just the package and integration settings inventory; it does not
+restore Android's global package/settings databases.

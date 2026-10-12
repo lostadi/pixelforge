@@ -1,0 +1,23 @@
+{
+  "verified_at": "2026-10-12T18:54:32Z",
+  "files": 20021,
+  "logical_bytes": 12416608235,
+  "missing_required_files": [],
+  "payload_sha256_verification": "passed for every recorded file",
+  "active_npu_profile_pins": "all four matched",
+  "nano_manifest_references": 191,
+  "nano_references_captured": 191,
+  "archive_and_unpack_tests": {
+    "tests_run": 4,
+    "passed": 4,
+    "detached_self_extraction": "passed",
+    "corrupt_payload_rejected": "passed",
+    "existing_file_preserved": "passed",
+    "symlink_parent_rejected": "passed"
+  },
+  "real_host_group_stage": "3 captured files verified and copied to /tmp/ostadix-bundle-host-stage",
+  "live_installation": "not performed",
+  "fresh_npu_or_nano_inference": "not performed",
+  "physical_reboot": "not performed",
+  "full_local_self_extracting_archive": "not produced because free storage is insufficient; pack command provided"
+}
