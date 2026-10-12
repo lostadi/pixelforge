@@ -1,0 +1,25 @@
+{
+  "validated_utc": "2026-10-12T22:48:58.576426+00:00",
+  "new_tool_tests": {
+    "benchmark": 23,
+    "offline_conversion_planner": 10,
+    "passed": 33
+  },
+  "read_only_root_collector": "3 samples checked; ODPM energy telemetry readable; zero inference requests",
+  "fresh_google_precompiled_npu_baseline": {
+    "requests_completed": 9,
+    "strict_correctness_passed": 2,
+    "strict_correctness_total": 3,
+    "measured_generation_repetitions": 5,
+    "engine_pid_stable": true,
+    "report": "benchmarks/20261012T222832Z-google-baseline/README.md"
+  },
+  "fresh_ostadix_bridge_check": "1+1=2 passed;0.845seconds",
+  "fresh_gemini_nano_inference": "not performed",
+  "huihui_npu_model_compilation": "not performed; selected checkpoint, compiler archive and x86_64 build host still needed",
+  "current_profile_matches_captured_profile": true,
+  "production_restart": "not performed",
+  "model_download": "not performed",
+  "SDK_install": "not performed",
+  "dispatch_change": "not performed"
+}

@@ -6,6 +6,14 @@ service implementation, native host, Android integration and tests are under
 [`source/`](source/README.md). See the [inference path inventory](INFERENCE_PATHS.md)
 for mechanisms, interfaces and evidence boundaries.
 
+The [benchmark guide](BENCHMARKS.md) covers fresh functionality checks, latency,
+memory capacity, model selection and power telemetry. `benchmark.py` inspects
+the device by default; `--run` sends a bounded test suite to its existing NPU
+service from ordinary Termux. It does not restart or replace the deployment.
+The intended custom model path uses user-selected `huihui-ai` abliterated
+weights; [conversion status and prerequisites](CUSTOM_MODELS.md) distinguish
+that work from the Google-precompiled hardware baseline.
+
 The private offline directory on the original device additionally contains
 the `payload/`: deployed APKs, model weights, native runtime binaries, Termux
 runtime dependencies, host credentials, activation settings and boot scripts.
