@@ -10,9 +10,11 @@ The [benchmark guide](BENCHMARKS.md) covers fresh functionality checks, latency,
 memory capacity, model selection and power telemetry. `benchmark.py` inspects
 the device by default; `--run` sends a bounded test suite to its existing NPU
 service from ordinary Termux. It does not restart or replace the deployment.
-The intended custom model path uses user-selected `huihui-ai` abliterated
-weights; [conversion status and prerequisites](CUSTOM_MODELS.md) distinguish
-that work from the Google-precompiled hardware baseline.
+The complete user-selected `huihui-ai/Huihui-MiniCPM5-2B-abliterated` model
+also runs through a mixed CPU/NPU path compiled locally on this ARM64 phone.
+All dense weight projections execute on the NPU. See [offline setup and usage](ARM_NPU.md),
+[measured custom-model results](benchmarks/20261013-native-huihui/README.md),
+and [other model conversion status](CUSTOM_MODELS.md).
 
 The private offline directory on the original device additionally contains
 the `payload/`: deployed APKs, model weights, native runtime binaries, Termux
@@ -64,8 +66,9 @@ owned files, installs the Ostadix APKs, merges only the Ostadix extension's
 Vector module/scope, grants result notifications and restores activation.
 It does not automatically reboot. Reboot afterward to reload the hooks.
 
-The current Linux chroot cannot open Android Binder. Verification and staging
-work here; Android package/settings/service operations must run outside it.
+Direct Android Binder calls from the Linux root fail because its Binder paths
+do not resolve. Android commands work when launched in the host Android root
+with `chroot /proc/1/root`; verification and staging also work in Ubuntu.
 The restoration installer was not applied to this running device.
 
 To start and check the assistant after restoration/reboot:
@@ -89,7 +92,11 @@ sh setup.sh pack /external/storage/ostadix-pixel.run
 sh /external/storage/ostadix-pixel.run /destination/ostadix-device-bundle
 ```
 
-The exported file embeds the whole directory, including the large payload.
+The exported file embeds the offline directory, including the large payload
+and private custom-model addon. Derived custom-model virtual environments,
+result/validation outputs and Python bytecode caches are excluded. After
+extraction, `python3 tools/arm_npu/runtime.py setup` recreates the custom-model
+environment offline from pinned wheels and installs its included native helper.
 Extraction needs `sh`, `awk`, `tail`, `tar` and gzip support; verification and
 restoration need Python 3. This export uses no download or source checkout.
 Write it to storage with enough room. The device has limited free space, so a
@@ -118,7 +125,7 @@ Restoration uses the included compiled artifacts. A complete rebuild from
 source additionally needs the original Android SDK/build tools and Cargo
 dependency cache; those development caches are not included.
 
-The two inference routes are distinct:
+The two original captured inference routes are distinct:
 
 * Gemini Nano uses recovered factory assets and Google's installed runtime in
   the actual AICore process. Its output is used to generate Ostadix programs.
@@ -136,8 +143,8 @@ create this snapshot.
 
 This directory contains private HTTPS credentials, local signing material and
 framework configuration. Keep it private. Its directory permissions are 0700.
-Git tracks the service source, packaging tools, inventory and documentation; `payload/` is
-excluded to keep private assets and multi-gigabyte models out of ordinary Git
+Git tracks the service source, custom NPU runner, packaging tools, inventory and documentation;
+`payload/` and `custom-models/` are excluded to keep private assets and multi-gigabyte models out of ordinary Git
 operations. A Git clone alone is incomplete: transport the entire directory or
 the self-extracting export. The source repository is published privately as
 [`lostadi/pixelforge`](https://github.com/lostadi/pixelforge).

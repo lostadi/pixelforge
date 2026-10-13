@@ -10,6 +10,7 @@ import subprocess
 import time
 import xml.etree.ElementTree as ET
 import struct
+import tempfile
 
 BUNDLE = Path(__file__).resolve().parent
 PAYLOAD = BUNDLE / 'payload'
@@ -71,10 +72,12 @@ def read_android_xml(path):
     if stack or root is None: raise ValueError('Incomplete Android XML')
     return root
 
-def digest(path):
-    s = path.stat()
-    key = (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns)
-    if key not in inode_hashes:
+def stamp(s):
+    return (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
+
+def digest(path, fresh=False):
+    key = stamp(path.stat())
+    if fresh or key not in inode_hashes:
         h = hashlib.sha256()
         with path.open('rb') as f:
             for block in iter(lambda: f.read(4 * 1024 * 1024), b''):
@@ -103,29 +106,54 @@ def add(path, group, destination=None):
         r['selinux'] = os.getxattr(path, 'security.selinux', follow_symlinks=False).decode().rstrip('\0')
     except OSError:
         pass
-    if path.is_symlink():
+    if stat.S_ISLNK(s.st_mode):
         r.update(type='symlink', target=os.readlink(path))
-        if not target.is_symlink(): target.symlink_to(r['target'])
+        reusable = target.is_symlink() and os.readlink(target) == r['target']
     else:
-        r.update(type='file', bytes=s.st_size, sha256=digest(path))
+        # A retry must not trust cached timestamps on a coarse-clock filesystem.
+        r.update(type='file', bytes=s.st_size, sha256=digest(path, fresh=True))
         # Keep large immutable model/library artifacts alive without duplicating
         # gigabytes. Never chmod/chown a hard link: that would change its source.
-        if target.is_file() and target.stat().st_size == s.st_size:
-            r['storage'] = 'hardlink' if target.stat().st_ino == s.st_ino else 'copy'
-            if r['storage'] == 'hardlink': linked += 1
-        elif s.st_size >= 8 * 1024 * 1024:
-            try:
-                os.link(path, target)
-                linked += 1
-                r['storage'] = 'hardlink'
-            except OSError:
-                shutil.copy2(path, target)
+        reusable = False
+        if not target.is_symlink() and target.is_file():
+            captured = target.stat()
+            same_inode = (captured.st_dev, captured.st_ino) == (s.st_dev, s.st_ino)
+            reusable = (captured.st_size == s.st_size and digest(target, fresh=True) == r['sha256']
+                        and (same_inode or stat.S_IMODE(captured.st_mode) == r['mode']))
+            if reusable: r['storage'] = 'hardlink' if same_inode else 'copy'
+    if not reusable:
+        # Replace stale captures without writing through symlinks or shared inodes.
+        with tempfile.TemporaryDirectory(prefix='.ostadix-capture-', dir=target.parent) as directory:
+            temporary = Path(directory) / 'file'
+            if r['type'] == 'symlink':
+                temporary.symlink_to(r['target'])
+            else:
                 r['storage'] = 'copy'
-        else:
-            shutil.copy2(path, target)
-            r['storage'] = 'copy'
-        if r['storage'] == 'copy':
-            target.chmod(r['mode'])
+                if s.st_size >= 8 * 1024 * 1024:
+                    try:
+                        os.link(path, temporary)
+                        r['storage'] = 'hardlink'
+                        # Creating our link changes ctime; other source metadata
+                        # and the bytes must still match the initial snapshot.
+                        after_link = path.lstat()
+                        if (stamp(after_link)[:-1] != stamp(s)[:-1]
+                                or (after_link.st_mode, after_link.st_uid, after_link.st_gid)
+                                != (s.st_mode, s.st_uid, s.st_gid)):
+                            raise SystemExit('Source changed during capture: ' + str(path))
+                        s = after_link
+                    except OSError:
+                        pass
+                if r['storage'] == 'copy':
+                    shutil.copy2(path, temporary)
+                    temporary.chmod(r['mode'])
+                if digest(temporary, fresh=True) != r['sha256']: raise SystemExit('Source changed during capture: ' + str(path))
+                if r['storage'] == 'copy' and digest(path, fresh=True) != r['sha256']:
+                    raise SystemExit('Source changed during capture: ' + str(path))
+            if stamp(path.lstat()) != stamp(s): raise SystemExit('Source changed during capture: ' + str(path))
+            os.replace(temporary, target)
+    elif stamp(path.lstat()) != stamp(s):
+        raise SystemExit('Source changed during capture: ' + str(path))
+    if r.get('storage') == 'hardlink': linked += 1
     records[destination] = r
 
 def tree(root, group, exclude=()):

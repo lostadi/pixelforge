@@ -1,11 +1,52 @@
 # User-selected Huihui models on Tensor G5
 
-The target is to run the user's chosen `huihui-ai` abliterated checkpoint on
-this phone's NPU. Google-published precompiled weights are only a hardware
-baseline. No Huihui NPU artifact has been built or validated here yet.
+The complete `huihui-ai/Huihui-MiniCPM5-2B-abliterated` model now generates
+answers through a mixed CPU/NPU pipeline compiled on this ARM64 phone. All
+dense projections and output-head banks execute on the NPU. The first greeting
+was “Hi, I am a MiniCPM,” with its first four tokens matching CPU reference
+inference. Packaged two-request validation also returned the correct “4” for
+2+2. See [setup and usage](ARM_NPU.md) and the
+[benchmark evidence](benchmarks/20261013-native-huihui/README.md).
 
-`tools/plan_huihui.py` creates an offline conversion plan and checks local
-checkpoint/host metadata. It downloads nothing and executes no compiler:
+This path uses the user's actual Huihui Q8_0 checkpoint, pinned original
+tokenizer and chat template, and locally authored constant graphs. It uses
+Google's installed vendor compiler/runtime to operate the hardware. It does
+not use Google-precompiled model weights or an external compilation host.
+Compiled size, numerical differences and CPU operations are documented.
+Support for arbitrary model architectures is not established by this one
+working architecture.
+
+## Native ARM compiler
+
+The phone's `/vendor/lib64/libedgetpu_litert.so` exposes the compiler declared
+in LiteRT's [official compiler ABI](https://github.com/google-ai-edge/LiteRT/blob/main/litert/vendors/google_tensor/edgetpu_compiler_api.h).
+The [on-device adapter](https://github.com/google-ai-edge/LiteRT/blob/main/litert/vendors/google_tensor/adapter_odc.cc)
+and [SouthBound dispatch API](https://github.com/google-ai-edge/LiteRT/blob/main/litert/vendors/google_tensor/dispatch/sb_api.h)
+describe the interfaces. The repository includes unchanged pinned ABI headers,
+their license, and the locally built ARM64 compiler/dispatch helper source.
+An NPU node is requested explicitly; failed calls terminate inference.
+
+MiniCPM5 has a standard 42-layer Llama architecture. This was the first installed
+Huihui candidate with a sufficiently simple architecture to implement and
+validate here. Tokenization, embedding lookup, RMSNorm, RoPE, attention, KV
+cache, SiLU and sampling execute on CPU. This runner validates MiniCPM5 only.
+
+## Packaged SDK route
+
+[LiteRT's Hugging Face exporter](https://developers.google.com/edge/litert/conversion/pytorch/genai)
+is a separate route accepting original local safetensors. The checked exporter
+revision is `91dd077a9584f28bc82f135016358e9433bdf260`. Family recognition does
+not establish that all operations compile on G5.
+
+The [documented SDK workstation](https://developers.google.com/edge/litert/next/tensor-sdk)
+uses Linux x86_64. That is a packaged SDK restriction; native Android ARM
+compilation works here. The checked [SDK installer](https://github.com/google-ai-edge/LiteRT/blob/main/ci/tools/python/vendor_sdk/google_tensor/setup.py)
+downloads SDK 6.1.0 when `GOOGLE_TENSOR_SDK_BETA` is unset. A separately supplied
+beta archive is optional. Earlier claims that x86 or that archive were
+mandatory for all NPU compilation are superseded.
+
+`tools/plan_huihui.py` checks metadata for the packaged route. It never
+downloads weights, compiles a model, or changes deployment:
 
 ```sh
 python tools/plan_huihui.py \
@@ -16,108 +57,19 @@ python tools/plan_huihui.py \
   --save new-conversion-plan.json
 ```
 
-The plan stays `uncompiled/unvalidated`. Source revisions are metadata until
-checkpoint hashes are independently verified. Recognized architecture names
-are an exporter preflight, not a promise of Tensor G5 compilation. The
-displayed compiler argument list is a candidate recipe, not an executable
-command validated against this device. The tool does not change any service.
+Saved plans are uncompiled and unvalidated. Older examples preserve earlier
+investigation results; the native route supersedes their ARM blocker.
 
-## What is present
+## Other models and deployment
 
-The deployed CPU setup already pins
-`huihui-ai/Huihui-gemma-4-E2B-it-abliterated-v2` at
-`2f7b088470ce94da58fc1e5319b8ed88aed685a6`, along with other Huihui families.
-Its installed Q6_K GGUF is a third-party conversion, 3,845,340,768 bytes.
-The inspected locations contain no original safetensors for it and no
-compiled Huihui `.litertlm`. The current NPU model is the separate,
-Google-published Tensor G5 Gemma artifact.
+The installed `huihui-ai/Huihui-gemma-4-E2B-it-abliterated-v2` checkpoint is
+pinned at `2f7b088470ce94da58fc1e5319b8ed88aed685a6`. Its Q6_K GGUF is
+3,845,340,768 bytes. No original safetensors or compiled Huihui `.litertlm`
+were found in the inspected locations. Gemma 4 remains a conversion target.
+MiniCPM5 success does not prove that Gemma 4 works with this runner.
 
-The NPU adapter does not require a `litert-community` repository: its profile
-validates metadata, pinned revisions and artifact hashes. It selects the NPU
-backend explicitly. A correctly converted, compatible Huihui artifact can
-have Huihui provenance without substituting Google's weights. The current
-Gemma-specific runtime settings, template handling and disabled thinking
-still require verification for each different architecture.
-
-The installed runtime/dispatch ZIPs contain inference libraries. Their
-`build_resident.sh` builds the C host, not the model. Vendor libraries on the
-phone also expose compiler entry points, including `CompileTfliteFlatbuffer2`
-and `EdgeTpuCompilerCompileFlatbuffer`; no matching local API declarations or
-complete Hugging Face conversion toolchain were found. Those symbols alone
-do not establish a working custom LLM conversion.
-
-## Documented conversion route
-
-[LiteRT's custom-checkpoint exporter](https://developers.google.com/edge/litert/conversion/pytorch/genai)
-accepts local Hugging Face safetensors and supports a Google NPU AOT backend.
-Export support includes Gemma, Llama, Mistral and several Qwen architectures;
-exporter support is not proof that all of their operations compile on G5.
-Architectures absent from that exporter need additional conversion work.
-
-The route to investigate is:
-
-1. Pin the exact user-selected Huihui source revision and obtain its original
-   checkpoint, configuration and tokenizer on the build host.
-2. Export the checkpoint with static prefill/cache shapes and a suitable
-   quantization recipe. Preserve the modified weights and tokenizer provenance.
-3. Compile with backend `GOOGLE`, target `Tensor_G5`, and the Google Tensor SDK.
-   Retain compiler diagnostics, coverage, input hashes and output hashes.
-4. Compare converted responses against the original Huihui checkpoint on
-   fixed tasks. Quantization and compilation can alter output quality.
-5. Stage a new hashed NPU profile, then validate device inference separately:
-   output, latency, driver buffers, stable engine identity, mapped dispatch
-   libraries and request-correlated TPU/power evidence. Only then replace the
-   active profile during an idle window.
-
-The [Tensor SDK requirements](https://developers.google.com/edge/litert/next/tensor-sdk)
-specify Linux **x86_64**, at least 16 GB RAM, and recommend 64 GB for larger
-workloads. It lists Tensor G5 support and still presents beta access signup.
-[Compiler guidance](https://developers.google.com/edge/tensor-sdk/tensor-faqs)
-identifies a LiteRT version/backend environment switch; the
-[SDK compatibility matrix](https://developers.google.com/edge/tensor-sdk/release-notes)
-must be checked alongside the device's runtime versions. The current phone
-is ARM64, has no installed exporter packages, about 1.6 GB free disk, and
-little available RAM. It is not the documented build workstation.
-
-The [official AOT tutorial](https://github.com/google-ai-edge/litert-samples/blob/main/samples/litert/colab/LiteRT_AOT_Compilation_Tutorial.ipynb)
-installs `ai-edge-litert-sdk-google-tensor-nightly` using an independently
-obtained compiler archive, selected by `GOOGLE_TENSOR_SDK_BETA`. The Python
-wrapper alone does not supply the missing archive. No archive or documented
-host SDK installation was found here. No access request was submitted,
-account enrolled, or compiler invoked. The archive is not included in this
-repository; its [SDK terms](https://developers.google.com/edge/litert/next/tensor_ml_terms)
-are separate from the open-source wrappers. The device's working dispatch
-2.2.0 was preserved; older generic documentation recommending 2.1.6 is not
-evidence that downgrading this LLM deployment would work.
-
-A Google maintainer's [Qwen3-0.6B G5 compilation example](https://github.com/google-ai-edge/LiteRT/issues/8446)
-is evidence that the route extends beyond precompiled Gemma. It does not
-validate Huihui weights. The checked exporter revision is
-`91dd077a9584f28bc82f135016358e9433bdf260`; its
-[API](https://github.com/google-ai-edge/litert-torch/blob/91dd077a9584f28bc82f135016358e9433bdf260/litert_torch/generative/export_hf/export.py)
-and [CLI](https://github.com/google-ai-edge/litert-torch/blob/91dd077a9584f28bc82f135016358e9433bdf260/litert_torch/cli.py)
-implement the legacy Google AOT path (`litert-torch export_hf`). Upstream
-marks that path deprecated. Exporter pinning does not lock its nightly
-dependencies or prove compatibility with this captured C API/runtime pair.
-
-## Acceptance and model size
-
-A successful Google-precompiled run is insufficient. Acceptance requires
-an artifact derived from the pinned Huihui weights, a successful custom-model
-NPU run and task quality checks. Selecting `backend=npu` or merely creating
-a `.litertlm` file does not establish full graph coverage. Auxiliary CPU
-operations should be recorded, and CPU fallback must not be reported as NPU
-success.
-
-For the first candidate, the already-pinned Huihui Gemma 4 E2B v2 is the
-closest architecture to the working hardware baseline. This is a proposed
-candidate, not a model choice made on the user's behalf. The planner accepts
-the user's selected repository/revision instead.
-
-An optimal parameter count is not established. The existing NPU engine
-references about 3.18 GiB of driver buffers, and available RAM was 1.78–2.13
-GiB during its short benchmark. Replacing it can release some allocations;
-these measurements do not prove a larger custom model will fit. Compare
-compatible Huihui candidates on correctness, context, median/p95 latency,
-memory pressure and joules per successful answer. Report the original source
-size, quantized compiled size and actual runtime allocation separately.
+The new CLI is separate from the existing Ostadix voice service. Its production
+adapter can accept non-`litert-community` provenance after profile and hash
+checks, but this runner's native protocol is not a `.litertlm` artifact.
+Connecting it to the voice UI requires a backend implementation. The packaged
+CLI already provides direct custom-model inference on the NPU.

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Verify, stage, restore or export the captured Android integration offline."""
 import argparse
+import fcntl
 import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
 import shutil
 import sqlite3
+import stat
 import subprocess
 import tarfile
 import tempfile
@@ -14,6 +16,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 HOME = Path('/data/data/com.termux/files/home')
 PREFIX = HOME.parent / 'usr'
+PROC = Path('/proc')
 SKIP_INSTALL = {'platform-reference', 'android-apk', 'android-native', 'framework-state'}
 
 def fail(message):
@@ -70,6 +73,19 @@ def ensure_parents(destination, base, dirs, apply):
             if apply and d:
                 os.chown(cursor, d['uid'], d['gid']); cursor.chmod(d['mode'])
 
+def metadata_matches(r, path, apply):
+    s = path.lstat()
+    if r['type'] == 'file' and stat.S_IMODE(s.st_mode) != r['mode']: return False
+    if apply:
+        if (s.st_uid, s.st_gid) != (r['uid'], r['gid']): return False
+        if 'selinux' in r:
+            try:
+                label = os.getxattr(path, 'security.selinux', follow_symlinks=False)
+            except OSError:
+                return False
+            if label != (r['selinux'] + '\0').encode(): return False
+    return True
+
 def restore_file(r, base, dirs, overwrite=False, hardlink=False, apply=False, backup=None):
     destination = base / r['path'].lstrip('/')
     ensure_parents(destination, base, dirs, apply)
@@ -78,8 +94,8 @@ def restore_file(r, base, dirs, overwrite=False, hardlink=False, apply=False, ba
         same = (destination.is_symlink() and r['type'] == 'symlink' and os.readlink(destination) == r['target'])
         if r['type'] == 'file' and destination.is_file() and not destination.is_symlink():
             same = destination.stat().st_size == r['bytes'] and sha(destination) == r['sha256']
-        if same: return False
-        if not overwrite: fail('Different existing file; use --overwrite after review: ' + str(destination))
+        if same and metadata_matches(r, destination, apply): return False
+        if not same and not overwrite: fail('Different existing file; use --overwrite after review: ' + str(destination))
         if backup:
             saved = backup / r['path'].lstrip('/')
             saved.parent.mkdir(parents=True, exist_ok=True)
@@ -88,24 +104,27 @@ def restore_file(r, base, dirs, overwrite=False, hardlink=False, apply=False, ba
     temporary = destination.with_name(destination.name + '.ostadix-restore-' + str(os.getpid()))
     if temporary.exists() or temporary.is_symlink(): fail('Temporary file already exists: ' + str(temporary))
     try:
-        if r['type'] == 'symlink': temporary.symlink_to(r['target'])
-        elif hardlink:
+        if r['type'] == 'symlink':
+            temporary.symlink_to(r['target'])
+            if apply: os.chown(temporary, r['uid'], r['gid'], follow_symlinks=False)
+        elif hardlink and not apply and metadata_matches(r, source(r), False):
             os.link(source(r), temporary)
         else:
             shutil.copyfile(source(r), temporary)
-            temporary.chmod(r['mode'])
             if apply: os.chown(temporary, r['uid'], r['gid'])
-        os.replace(temporary, destination)
-        if apply and r['type'] == 'symlink': os.chown(destination, r['uid'], r['gid'], follow_symlinks=False)
+            temporary.chmod(r['mode'])
         if apply and 'selinux' in r:
-            os.setxattr(destination, 'security.selinux', (r['selinux'] + '\0').encode(), follow_symlinks=False)
+            os.setxattr(temporary, 'security.selinux', (r['selinux'] + '\0').encode(), follow_symlinks=False)
+        os.replace(temporary, destination)
     finally:
         if temporary.exists() or temporary.is_symlink(): temporary.unlink()
     return True
 
 def stage(data, args):
-    base = args.directory.expanduser().absolute()
-    if base == Path('/') or base.is_symlink() or ROOT == base or ROOT.is_relative_to(base):
+    directory = args.directory.expanduser()
+    base = directory.resolve()
+    root = ROOT.resolve()
+    if directory.is_symlink() or base == Path('/') or base.is_relative_to(root) or root.is_relative_to(base):
         fail('Choose a separate staging directory')
     base.mkdir(parents=True, exist_ok=True, mode=0o700)
     dirs = {d['path']: d for d in data['directories']}
@@ -114,6 +133,39 @@ def stage(data, args):
         print('Staging with hard links. Do not edit staged files; edits also affect this bundle.')
     count = sum(restore_file(r, base, dirs, args.overwrite, args.hardlink) for r in records)
     print(json.dumps(dict(staged=count, directory=str(base))))
+
+def process_running(pid, stamp=None, uid=None):
+    if type(pid) is not int or pid < 1: return False
+    process = PROC / str(pid)
+    try:
+        if uid is not None and process.stat().st_uid != uid: return False
+        fields = (process / 'stat').read_text().rsplit(') ', 1)[1].split()
+        return fields[0] not in ('Z', 'X') and (stamp is None or fields[19] == str(stamp))
+    except FileNotFoundError:
+        return False
+    except (OSError, IndexError):
+        # An existing process whose identity cannot be read is not safely idle.
+        return process.exists()
+
+def ensure_services_stopped(uid):
+    config = HOME / '.config/ostadix/gemini'
+    local = HOME / '.local/state/ostadix-voice-local'
+    for path in (config / 'host-supervisor.json', local / 'supervisor.json'):
+        if not path.exists(): continue
+        state = json.loads(path.read_text())
+        for key, value in state.items():
+            if key != 'pid' and not key.endswith('_pid'): continue
+            stamp = state.get('process_stamp' if key == 'pid' else key.removesuffix('_pid') + '_start_ticks')
+            if process_running(value, stamp, uid if key == 'pid' else None):
+                fail('A captured service is running. Stop it after requests settle before restoring: ' + str(path))
+    # A supervisor may not have written metadata yet; a daemon can run alone.
+    for path in (config / 'host-supervisor.lock', local / 'supervisor.lock', local / 'daemon.lock'):
+        if not path.exists(): continue
+        with path.open('rb') as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+            except BlockingIOError:
+                fail('A captured service still holds its lock. Stop it before restoring: ' + str(path))
 
 def preflight(data):
     if os.getuid() != 0: fail('Restore requires an Android root terminal')
@@ -136,13 +188,8 @@ def preflight(data):
     # Account IDs are embedded in private file ownership and boot launchers.
     old_uid = next(r['uid'] for r in data['files'] if r['path'] == str(HOME / '.config/ostadix/gemini/host.json'))
     if HOME.stat().st_uid != old_uid: fail('Termux UID differs; this exact-device snapshot needs ownership/launcher migration')
-    for path in [HOME / '.config/ostadix/gemini/host-supervisor.json',
-                 HOME / '.local/state/ostadix-voice-local/supervisor.json']:
-        if not path.exists(): continue
-        state = json.loads(path.read_text())
-        for key,value in state.items():
-            if key.endswith('_pid') and type(value) is int and Path('/proc/' + str(value)).exists():
-                fail('A captured service is running. Stop it after requests settle before restoring: ' + str(path))
+    ensure_services_stopped(old_uid)
+    return old_uid
 
 def configure_vector(data):
     original = next((r for r in data['files'] if r['group'] == 'framework-state'), None)
@@ -168,7 +215,7 @@ def install(data, args):
         print(json.dumps(dict(plan_files=len(records), mode='review-only',
             firmware=data['fingerprint'], instructions='Use install --apply from an idle Android root terminal.')))
         return
-    preflight(data)
+    uid = preflight(data)
     verify(data)
     settings = json.loads((ROOT / 'settings.json').read_text())
     if settings.get('ostadix_gemini_nano_tool_mode') != 'local-o-v1': fail('Captured local route is not the supported explicit route')
@@ -182,6 +229,8 @@ def install(data, args):
             same = p.is_symlink() and r['type'] == 'symlink' and os.readlink(p) == r['target']
             if r['type'] == 'file' and p.is_file() and not p.is_symlink(): same = sha(p) == r['sha256']
             if not same and not args.overwrite: fail('Different existing file: ' + str(p))
+    # Verification and collision hashing can be slow on a multi-gigabyte bundle.
+    ensure_services_stopped(uid)
     changed = sum(restore_file(r, Path('/'), dirs, args.overwrite, apply=True, backup=backup) for r in records)
     for pkg in json.loads((ROOT / 'packages.json').read_text()):
         if not pkg['name'].startswith('org.ostadix.'): continue
@@ -203,10 +252,21 @@ def install(data, args):
     print(json.dumps(dict(restored=changed, backup=str(backup),
         next_step='Reboot manually to reload Vector and hooks, then run documented service checks.')))
 
+def archive_member(info):
+    parts = Path(info.name).parts
+    if '__pycache__' in parts:
+        return None
+    # Rebuild environments from pinned wheels after extraction. Diagnostic
+    # outputs are private working data, not restoration inputs.
+    if len(parts) >= 3 and parts[0] == 'custom-models' and parts[2] in ('venv', 'results', 'validation'):
+        return None
+    return info
+
 def pack(args):
-    output = args.output.expanduser().absolute()
-    if output.is_relative_to(ROOT): fail('Write the archive outside this bundle, preferably to external storage')
-    if output.exists(): fail('Output exists')
+    output = args.output.expanduser()
+    if output.exists() or output.is_symlink(): fail('Output exists')
+    output = output.resolve()
+    if output.is_relative_to(ROOT.resolve()): fail('Write the archive outside this bundle, preferably to external storage')
     header = b'''#!/bin/sh
 set -eu
 dest=${1:-ostadix-device-bundle}
@@ -219,16 +279,22 @@ echo "Extracted to $dest. Run: sh $dest/setup.sh verify"
 exit 0
 __OSTADIX_ARCHIVE__
 '''
+    fd = os.open(output, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    owned = os.fstat(fd)
     try:
-        with output.open('xb') as stream:
+        with os.fdopen(fd, 'wb') as stream:
             stream.write(header)
             with tarfile.open(fileobj=stream, mode='w|gz', dereference=False) as archive:
                 for p in sorted(ROOT.iterdir()):
                     if p.name in ('.git', '__pycache__', 'restore-backups'): continue
-                    archive.add(p, arcname=p.name)
-        output.chmod(0o700)
+                    archive.add(p, arcname=p.name, filter=archive_member)
+            os.fchmod(stream.fileno(), 0o700)
     except BaseException:
-        output.unlink(missing_ok=True)
+        try:
+            current = output.lstat()
+            if (current.st_dev, current.st_ino) == (owned.st_dev, owned.st_ino): output.unlink()
+        except FileNotFoundError:
+            pass
         raise
     print(json.dumps(dict(self_extracting_archive=str(output), bytes=output.stat().st_size)))
 

@@ -1,0 +1,2 @@
+# Preserve the hash-pinned upstream generated schema byte for byte.
+tools/arm_npu/schema_py_generated.py whitespace=-blank-at-eof

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Build an offline, uncompiled Huihui-to-Tensor-G5 conversion plan.
+"""Build an offline plan for the packaged Google Tensor SDK export route.
 
 Reads config and regular-file metadata only. Never imports model code, downloads
 weights, calls a compiler, creates an output directory, or changes deployment.
+Its SDK package checks do not describe the separate native ARM compiler path.
 """
 import argparse
 import datetime
@@ -26,7 +27,7 @@ ARCHITECTURES = {'Gemma3ForCausalLM', 'Gemma3ForConditionalGeneration',
     'Gemma3nForCausalLM', 'Gemma3nForConditionalGeneration', 'Gemma4ForCausalLM',
     'Gemma4ForConditionalGeneration', 'LlamaForCausalLM', 'MistralForCausalLM',
     'Qwen2ForCausalLM', 'Qwen3ForCausalLM', 'SmolLM3ForCausalLM'}
-PACKAGES = ('litert-torch', 'ai-edge-litert', 'torch', 'transformers', 'safetensors',
+PACKAGES = ('litert-torch', 'litert-torch-nightly', 'ai-edge-litert', 'torch', 'transformers', 'safetensors',
             'ai-edge-quantizer', 'ai-edge-litert-nightly', 'ai-edge-quantizer-nightly',
             'ai-edge-litert-sdk-google-tensor-nightly')
 
@@ -145,27 +146,28 @@ def inspect_host(sdk_archive=None):
     system, machine = platform.system(), platform.machine()
     blockers = []
     if system != 'Linux' or machine.lower() not in ('x86_64', 'amd64'):
-        blockers.append('google_tensor_compilation_requires_external_Linux_x86_64_host')
+        blockers.append('packaged_google_tensor_SDK_requires_Linux_x86_64')
     if memory is None or memory < 16_000_000_000:
         blockers.append('minimum_16GB_host_RAM_missing_or_unverified')
-    if packages['litert-torch'] is None or (packages['ai-edge-litert'] is None and packages['ai-edge-litert-nightly'] is None):
+    if (packages['litert-torch'] is None and packages['litert-torch-nightly'] is None) or (packages['ai-edge-litert'] is None and packages['ai-edge-litert-nightly'] is None):
         blockers.append('exporter_or_npu_sdk_python_package_missing')
     environment_present = bool(os.environ.get('GOOGLE_TENSOR_SDK_BETA'))
     archive = sdk_archive or (Path(os.environ['GOOGLE_TENSOR_SDK_BETA']) if environment_present else None)
     archive_regular = bool(archive is not None and archive.is_file() and not archive.is_symlink())
     archive_name_expected = bool(archive is not None and archive.name == 'litert_plugin_compiler.tar.gz')
-    if not archive_regular or not archive_name_expected:
-        blockers.append('Google_Tensor_beta_compiler_archive_missing_or_unverified')
+    if archive is not None and (not archive_regular or not archive_name_expected):
+        blockers.append('explicit_Google_Tensor_beta_compiler_archive_missing_or_unverified')
     if packages['ai-edge-litert-sdk-google-tensor-nightly'] is None:
         blockers.append('Google_Tensor_SDK_wrapper_package_missing')
     return {'system': system, 'machine': machine, 'python': platform.python_version(),
             'physical_memory_bytes': memory, 'python_packages': packages, 'blockers': blockers,
+            'scope': 'Packaged SDK export route only. Native Android ARM compilation is a separate working path; see ARM_NPU.md.',
             'compiler_archive': {'environment_variable_name': 'GOOGLE_TENSOR_SDK_BETA',
                 'environment_variable_present': environment_present,
                 'explicit_path_supplied': sdk_archive is not None,
                 'is_regular_file': archive_regular, 'has_expected_filename': archive_name_expected,
                 'contents_checksums_verified': False, 'sdk_documentation': SDK_DOC,
-                'interpretation': 'Metadata only; archive not opened, downloaded or included. Environment variable value is not recorded.'},
+                'interpretation': 'Metadata only; archive not opened, downloaded or included. Environment variable value is not recorded. Current upstream installer downloads SDK 6.1.0 when no beta archive is supplied.'},
             'sdk_binary_and_installed_cli_verified': False}
 
 
@@ -192,11 +194,11 @@ def build_plan(repo, revision, checkpoint, output_dir, sdk_archive=None):
             'source_url': 'https://huggingface.co/' + repo + ('/tree/' + revision if revision else ''),
             'weight_checksums_verified': False, 'local_files_match_pinned_revision': 'unverified'},
         'checkpoint': source, 'host': host,
-        'requirements': {'compile_host': 'Linux x86_64', 'minimum_host_RAM_bytes': 16_000_000_000,
+        'requirements': {'compile_host': 'Linux x86_64 for the packaged SDK route; native Android ARM compilation also works', 'minimum_host_RAM_bytes': 16_000_000_000,
             'recommended_large_model_host_RAM_bytes': 64_000_000_000,
             'checkpoint_format': 'local Hugging Face config/tokenizer and safetensors, not GGUF',
             'software': ['litert-torch', 'ai-edge-litert[npu-sdk]', 'ai-edge-litert-sdk-google-tensor-nightly',
-                'Google Tensor beta litert_plugin_compiler.tar.gz archive obtained separately'],
+                'Google Tensor SDK compiler (current installer downloads SDK 6.1.0; beta archive override is optional)'],
             'target': 'Tensor_G5', 'source_revision': 'exact 40-character commit SHA',
             'acceptance': 'Successful compilation, artifact checksums, tokenizer/template validation and fresh device inference benchmark still required.'},
         'conversion_candidate': {'argv_display_only': argv, 'command_runnable': False,
@@ -217,7 +219,7 @@ def main(argv=None):
     parser.add_argument('--revision', type=validate_revision)
     parser.add_argument('--checkpoint', type=local_path)
     parser.add_argument('--output-dir', type=local_path, help='Planned compiler destination; never created')
-    parser.add_argument('--sdk-archive', type=local_path, help='Metadata check only for separately obtained litert_plugin_compiler.tar.gz; never read or copied')
+    parser.add_argument('--sdk-archive', type=local_path, help='Optional beta archive override; metadata check only, never read or copied')
     parser.add_argument('--save', type=local_path, help='Exclusive-create private JSON plan; defaults to stdout')
     args = parser.parse_args(argv)
     plan = build_plan(args.repo, args.revision, args.checkpoint, args.output_dir, args.sdk_archive)

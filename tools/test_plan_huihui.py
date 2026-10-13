@@ -120,6 +120,15 @@ class PlannerTests(unittest.TestCase):
         self.assertNotIn('exporter_or_npu_sdk_python_package_missing', host['blockers'])
         self.assertEqual(host['python_packages']['ai-edge-quantizer-nightly'], 'test-nightly')
 
+    def test_nightly_exporter_is_detected_without_stable_exporter(self):
+        def version(name):
+            if name in ('litert-torch-nightly', 'ai-edge-litert-nightly'):
+                return 'test-nightly'
+            raise plan_huihui.importlib.metadata.PackageNotFoundError(name)
+        with mock.patch('plan_huihui.importlib.metadata.version', side_effect=version):
+            host = plan_huihui.inspect_host()
+        self.assertNotIn('exporter_or_npu_sdk_python_package_missing', host['blockers'])
+
 
 if __name__ == '__main__':
     unittest.main()

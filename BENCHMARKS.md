@@ -3,7 +3,9 @@
 The intended deployment uses user-selected **huihui-ai abliterated weights**.
 Google-supplied precompiled models are hardware baselines only. The existing
 Gemma benchmark does not prove that an arbitrary checkpoint can be compiled
-or that a Huihui model currently runs on the NPU. See the [custom model notes](CUSTOM_MODELS.md)
+or that arbitrary Huihui models run on the NPU. The complete MiniCPM5 Huihui
+checkpoint now has [fresh native NPU validation](benchmarks/20261013-native-huihui/README.md)
+and a [separate offline runner](ARM_NPU.md). See the [custom model notes](CUSTOM_MODELS.md)
 for the conversion prerequisites and evidence needed before making that claim.
 
 The [October 12 hardware baseline](benchmarks/20261012T222832Z-google-baseline/README.md)
