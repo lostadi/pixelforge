@@ -1,5 +1,10 @@
 # Functionality, capacity and power
 
+The [compiler and launcher stress report](benchmarks/20261013-stress/README.md)
+records repeated saved-code NPU execution, cache evictions, process cleanup,
+malformed containers, cache races and protocol fault cases. These bounded
+checks do not measure maximum model capacity or an optimal model size.
+
 The intended deployment uses user-selected **huihui-ai abliterated weights**.
 Google-supplied precompiled models are hardware baselines only. The existing
 Gemma benchmark does not prove that an arbitrary checkpoint can be compiled

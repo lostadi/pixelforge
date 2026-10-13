@@ -25,11 +25,14 @@ covering prefill and one recurrent decode step. See the
 Unknown graph operations, indexed MoE experts and split shards remain explicit
 limitations; architecture recognition alone is not hardware validation.
 
-The [standalone compiler kit](https://github.com/lostadi/pixelforge/releases/tag/gguf-compiler-20261013)
+The [standalone compiler kit](https://github.com/lostadi/pixelforge/releases/tag/gguf-compiler-stress-20261013)
 is a self-extracting offline package containing the ARM engine, native helper,
 rebuild source and Python wheels. Supply your own GGUF weights and use the
 matching rooted Tensor G5 Android runtime with Ubuntu ARM64/Python 3.12.
 The compiler guide includes extraction, setup and compilation commands.
+The [single-file Ostadix launcher](integrations/ostadix/README.md) embeds this
+kit. [Stress validation](benchmarks/20261013-stress/README.md) records parser
+fuzzing, artifact races, native protocol checks and repeated real NPU execution.
 
 The private offline directory on the original device additionally contains
 the `payload/`: deployed APKs, model weights, native runtime binaries, Termux

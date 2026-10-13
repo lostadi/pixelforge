@@ -145,6 +145,21 @@ class ArtifactTests(unittest.TestCase):
             self.assertEqual(list(executor.map(create, range(2))), [self.digest, self.digest])
         self.assertEqual(json.loads((self.root / "package/MODEL.json").read_text())["source_gguf"]["sha256"], self.digest)
 
+    def test_failed_initial_manifest_publication_can_retry(self):
+        import compiled_model
+        original = compiled_model.os.replace
+        def fail_manifest(source, destination):
+            if Path(destination).name == "MODEL.json":
+                raise OSError("injected first publication failure")
+            return original(source, destination)
+        with patch("compiled_model.os.replace", side_effect=fail_manifest):
+            with self.assertRaisesRegex(OSError, "first publication failure"):
+                self.cache()
+        self.assertEqual(list((self.root / "package").iterdir()), [])
+        cache = self.cache()
+        self.assertEqual(cache.source_sha256, self.digest)
+        self.assertTrue(cache.graphs.is_dir())
+
     def test_changed_bank_plan_and_source_inode_fail(self):
         cache = self.cache()
         changed = json.loads(json.dumps(self.plan))

@@ -147,12 +147,8 @@ class ArtifactCache:
             self._initialize(source_gguf, source_sha256, plan, verify_source, source_identity)
 
     def _initialize(self, source_gguf, source_sha256, plan, verify_source, source_identity):
-        if not self.read_only:
-            self.graphs.mkdir(mode=0o700, parents=True, exist_ok=True)
         if self.graphs.is_symlink():
             raise ValueError("Artifact graph directory must not be a symlink")
-        if not self.read_only:
-            self.graphs.chmod(0o700)
         existing = self._manifest() if self.manifest_path.exists() else None
         if existing and existing.get("source_gguf", {}).get("embedded"):
             _embedded_path(self.directory, existing["source_gguf"])
@@ -186,15 +182,14 @@ class ArtifactCache:
                                      "bytes": self.source_bytes, "sha256": actual},
                      "device_fingerprint": self.fingerprint, "plan": plan,
                      "complete": False, "completed_weight_dtypes": [], "artifacts": {}}
-            lock_fd = os.open(self.directory / ".lock", os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
-            try:
-                fcntl.flock(lock_fd, fcntl.LOCK_EX)
-                if self.manifest_path.exists():
-                    self._validate_manifest(self._manifest())
-                else:
-                    _atomic(self.manifest_path, canonical(value) + b"\n")
-            finally:
-                os.close(lock_fd)
+            # The enclosing directory flock serializes all initializers.
+            # Commit identity before auxiliaries so a failed first rename
+            # leaves an empty, retryable output rather than an unrecognized
+            # directory containing only graphs/ and .lock.
+            _atomic(self.manifest_path, canonical(value) + b"\n")
+        if not self.read_only:
+            self.graphs.mkdir(mode=0o700, parents=True, exist_ok=True)
+            self.graphs.chmod(0o700)
 
     def _manifest(self):
         if self.manifest_path.is_symlink():

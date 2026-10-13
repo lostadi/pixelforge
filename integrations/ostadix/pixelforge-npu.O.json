@@ -1,0 +1,26 @@
+{
+  "format": "ostadix.pixelforge-single-file.v1",
+  "output": "pixelforge-npu.O",
+  "bytes": 72513447,
+  "sha256": "7d1d458f424ceea9c9968c26b2d72df06349915dfb93fde4e5b2e13904bc3172",
+  "compiler_archive_sha256": "62fd651ff57242ca5f71a5ce861f90ac320cd536e09bf4d8b8e751485c83bc16",
+  "embedded_files": 64,
+  "execution": "ostadix-BM Python backend orchestration",
+  "prerequisites": [
+    "ostadix-BM O evaluator and Python backend",
+    "Ubuntu ARM64 Python 3.12",
+    "compatible rooted Android Tensor vendor runtime",
+    "user-supplied GGUF"
+  ],
+  "integration_source_repository": "https://github.com/lostadi/ostadix-BM",
+  "integration_source_directory": "tools/pixelforge-npu",
+  "integration_source_sha256": {
+    "bootstrap.py": "25380990328c9b299e17630175243e6b50778967b4e16459f74097310f9bcb26",
+    "build_integrated.py": "93ad2333874f693b4e64c9ad3889db64c8a696dfc1134bb054831954b3f82db7",
+    "controller.py": "286ed909d1850b111c08b82554a725a9bd568b5aff2b42a8cb3bba7637c0150c",
+    "worker.py": "e8775c17d1a843b2a4cff8c61e8f33a5c5e6f8f681e16a1c15a72b35b9f8bb28"
+  },
+  "integration_source_commit": "2441ba99333e68487cd79405a1a94be58f78560a",
+  "integration_source_url": "https://github.com/lostadi/ostadix-BM/tree/2441ba99333e68487cd79405a1a94be58f78560a/tools/pixelforge-npu",
+  "compiler_archive_release": "https://github.com/lostadi/pixelforge/releases/tag/gguf-compiler-stress-20261013"
+}
