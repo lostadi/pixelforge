@@ -16,6 +16,21 @@ All dense weight projections execute on the NPU. See [offline setup and usage](A
 [measured custom-model results](benchmarks/20261013-native-huihui/README.md),
 and [other model conversion status](CUSTOM_MODELS.md).
 
+The [general GGUF compiler](tools/arm_npu/GGUF_COMPILER.md) now uses a pinned
+llama.cpp architecture engine, decodes 35 GGUF weight formats, and saves reusable
+device-specific NPU matrix code. It also ran the installed Huihui LFM2.5 1.2B
+model, with both generated tokens matching the same published CPU engine,
+covering prefill and one recurrent decode step. See the
+[GGUF validation evidence](benchmarks/20261013-gguf-compiler/README.md).
+Unknown graph operations, indexed MoE experts and split shards remain explicit
+limitations; architecture recognition alone is not hardware validation.
+
+The [standalone compiler kit](https://github.com/lostadi/pixelforge/releases/tag/gguf-compiler-20261013)
+is a self-extracting offline package containing the ARM engine, native helper,
+rebuild source and Python wheels. Supply your own GGUF weights and use the
+matching rooted Tensor G5 Android runtime with Ubuntu ARM64/Python 3.12.
+The compiler guide includes extraction, setup and compilation commands.
+
 The private offline directory on the original device additionally contains
 the `payload/`: deployed APKs, model weights, native runtime binaries, Termux
 runtime dependencies, host credentials, activation settings and boot scripts.

@@ -8,6 +8,15 @@ checkpoint now has [fresh native NPU validation](benchmarks/20261013-native-huih
 and a [separate offline runner](ARM_NPU.md). See the [custom model notes](CUSTOM_MODELS.md)
 for the conversion prerequisites and evidence needed before making that claim.
 
+The [October 13 GGUF compiler validation](benchmarks/20261013-gguf-compiler/README.md)
+adds persistent native-code reuse: a fresh read-only process loaded 16 saved
+banks with zero compilation, made 76 NPU calls, and matched four synthetic
+CPU token choices with all 1,036 logits compared. It also records both matching
+CPU token choices from the real Huihui LFM2.5 model, covering prefill and
+one recurrent decode step. Shared device counters, concurrent load and int8
+requantization limit the interpretation; this is
+functionality evidence rather than a model-quality or power benchmark.
+
 The [October 12 hardware baseline](benchmarks/20261012T222832Z-google-baseline/README.md)
 completed nine NPU requests and captured simultaneous power readings. Its
 strict format suite passed two of three checks. This fresh experiment is

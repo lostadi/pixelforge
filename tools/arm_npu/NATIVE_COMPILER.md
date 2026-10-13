@@ -31,19 +31,34 @@ The helper redirects vendor stdout to stderr before library initialization;
 send stderr to a log file. Its stdout is an ASCII-plus-binary protocol:
 
 * Startup: `READY PIXELFORGE_NPU_PIPE 1\n`.
+* Capabilities: `I CAPABILITIES\n`; success: `OK CAPABILITIES C R F I D L Q\n`.
+  A client using persistent artifacts must check for `D` and `L` before compiling.
 * Compile: `C NAME NINPUTS NOUTPUTS MODEL_BYTES INPUT_BYTES... OUTPUT_BYTES...\n`,
   followed by the raw TFLite model. Success: `OK COMPILED NAME BYTECODE_BYTES\n`.
+* Export: `D NAME\n`; success: `OK BYTECODE BYTECODE_BYTES\n`, followed by the
+  cached raw DGC0 bytecode. This does not compile or invoke the model.
+* Load: `L NAME NINPUTS NOUTPUTS BYTECODE_BYTES INPUT_BYTES... OUTPUT_BYTES...\n`,
+  followed by the raw DGC0 bytecode. Success: `OK LOADED NAME BYTECODE_BYTES\n`.
+  The helper validates its format and device graph before caching it. Supplied
+  code and tensor ports have the same bounds as compilation: 2 GiB payload,
+  512 inputs/outputs, 1 GiB per tensor, and 2 GiB of tensor buffers in total.
+  Header sizes are unsigned decimal digits only. The frontend must verify bytecode,
+  source-model, tensor-port, and matching compiler/firmware fingerprints before
+  loading a persistent artifact. Exported code is specific to that runtime.
 * Infer: `R NAME\n`, followed by each raw input tensor. Success:
   `OK OUTPUT NOUTPUTS TOTAL_BYTES\n`, then each raw output tensor.
 * Free a cached model: `F NAME\n`; success: `OK FREED\n`.
 * Inspect cached state: `I NAME\n`; success: `OK INFO BYTECODE_BYTES INVCTX_PRESENT\n`.
-* Quit: `Q\n`; success: `OK QUIT\n`.
+* Quit: `Q\n`; success after context cleanup: `OK QUIT\n` and process exit zero.
 
 Compilation validates the resulting graph, then unloads its device resources.
 Each inference rebuilds its scheduling container, graph, invocation context,
-and buffers with fresh unique IDs; it unloads them after returning the output.
+and buffers with fresh unique IDs. It copies output and confirms resource
+cleanup before reporting successful inference.
 Compiled code stays valid in RAM until the cache entry is freed, as required
 by the upstream API. There is no CPU fallback in this helper.
+The native helper requests a kernel parent-death signal before vendor startup,
+so terminating its broker also terminates this owned native process.
 
 This keeps hardware-buffer use near the size of the currently executing
 projection. It still needs RAM for all cached compiled projections. In the

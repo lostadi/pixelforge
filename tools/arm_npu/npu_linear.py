@@ -40,13 +40,23 @@ def _memory_available():
 
 class NPULinear:
     def __init__(self, weights, *, command=None, weight_dtype=None,
-                 lm_bank_rows=None, timeout=180, cache_mib=None, min_free_mib=None):
+                 lm_bank_rows=None, timeout=180, cache_mib=None, min_free_mib=None,
+                 artifact_cache=None, matrix_bank_rows=None):
         self.weights = weights
+        self.artifact_cache = artifact_cache
+        if artifact_cache and Path(weights.path).resolve() != artifact_cache.source_gguf:
+            from compiled_model import file_sha256
+            if file_sha256(weights.path) != artifact_cache.source_sha256:
+                raise ValueError("Runtime weights do not match the persistent artifact source")
         self.weight_dtype = weight_dtype or os.environ.get("PIXELFORGE_FC_WEIGHT_DTYPE", "int8")
         if self.weight_dtype not in ("int8", "float32"):
             raise ValueError("weight dtype must be int8 or float32; FP16 modes are unvalidated")
         self.lm_bank_rows = int(lm_bank_rows if lm_bank_rows is not None else
                                 os.environ.get("PIXELFORGE_LM_BANK_ROWS", "4096"))
+        self.matrix_bank_rows = dict(matrix_bank_rows or {})
+        if any(not isinstance(name, str) or name not in weights.tensors or
+               type(rows) is not int or rows < 1 for name, rows in self.matrix_bank_rows.items()):
+            raise ValueError("matrix_bank_rows must map known tensor names to positive integers")
         self.cache_budget = int(cache_mib if cache_mib is not None else
                                 os.environ.get("PIXELFORGE_NPU_CACHE_MIB", "0")) * MIB
         self.min_free = int(min_free_mib if min_free_mib is not None else
@@ -62,6 +72,7 @@ class NPULinear:
         self.evictions = []
         self.invocations = 0
         self.compile_seconds = 0.0
+        self.load_seconds = 0.0
         self.invoke_seconds = 0.0
         self.closed = False
         self.buffer = bytearray()
@@ -107,6 +118,13 @@ class NPULinear:
                     break
             else:
                 raise RuntimeError("Native NPU helper did not send protocol version 1 READY")
+            self.capabilities = None
+            if self.artifact_cache:
+                self._write(b"I CAPABILITIES\n")
+                fields = self._readline().split()
+                if fields[:2] != ["OK", "CAPABILITIES"] or not {"D", "L"}.issubset(fields[2:]):
+                    raise RuntimeError("Persistent artifacts require a native helper with D/L capabilities: " + " ".join(fields))
+                self.capabilities = fields[2:]
         except BaseException:
             self.close()
             raise
@@ -197,13 +215,13 @@ class NPULinear:
             raise MemoryError(f"Available memory {available // MIB} MiB is below the estimated compile "
                               f"working set {required // MIB} MiB after releasing this run's NPU cache")
 
-    def _ensure_invoke_room(self, key, record):
+    def _ensure_invoke_room(self, key, record, *, additional_bytes=0):
         if not self.min_free:
             return
         # Lazy SQ loading creates a driver copy and activation buffers even
         # when the compiled graph is already cached. Protect this graph only.
         buffers = 8 * (record["columns"] + record["rows"])
-        required = self.min_free + record["compiled_bytes"] + buffers + MIB
+        required = self.min_free + record["compiled_bytes"] + buffers + MIB + additional_bytes
         available = _memory_available()
         while available is not None and available < required:
             if not self._free_oldest("invocation memory headroom", exclude=key):
@@ -214,12 +232,38 @@ class NPULinear:
                               f"working set {required // MIB} MiB; current graph was protected")
 
     def _compile(self, name, start, stop):
+        checker = getattr(self.weights, "check_source_unchanged", None)
+        if checker is not None:
+            checker(check_path=True)
         key = (name, start, stop, self.weight_dtype)
         if key in self.models:
             self.models.move_to_end(key)
             return self.models[key]
         began = time.monotonic()
         columns = self.weights.tensors[name].shape[1]
+        cached = self.artifact_cache.get(name, start, stop, self.weight_dtype, columns,
+            reserve=lambda size: self._make_room(size, transient=size * 2)) if self.artifact_cache else None
+        if cached is not None:
+            stored, code = cached
+            identity = json.dumps(key, separators=(",", ":")).encode() + bytes.fromhex(stored["graph_sha256"])
+            identifier = "fc_" + hashlib.sha256(identity).hexdigest()[:32]
+            self._write(f"L {identifier} 1 1 {len(code)} {columns*4} {(stop-start)*4}\n".encode(), code)
+            status = self._readline().split()
+            if status != ["OK", "LOADED", identifier, str(len(code))]:
+                raise RuntimeError("Failed to load verified compiled artifact: " + " ".join(status))
+            record = {"name": name, "row_start": start, "row_stop": stop,
+                      "rows": stop-start, "columns": columns, "weight_dtype": self.weight_dtype,
+                      "graph_sha256": stored["graph_sha256"], "graph_bytes": stored["graph_bytes"],
+                      "compiled_bytes": len(code), "bytecode_sha256": stored["bytecode_sha256"],
+                      "native_id": identifier, "operation": "load", "compile_seconds": 0.0,
+                      "load_seconds": time.monotonic()-began}
+            self.load_seconds += record["load_seconds"]
+            self.models[key] = record
+            self.compile_records.append(record)
+            while self.cache_budget and len(self.models) > 1 and self._resident_bytes() > self.cache_budget:
+                self._free_oldest("actual loaded-code budget", exclude=key)
+            print(json.dumps({"event": "npu_loaded", **record}), flush=True)
+            return record
         parameters = (stop - start) * columns
         estimate = parameters * (2 if self.weight_dtype == "int8" else 4) + MIB
         self._make_room(estimate, transient=parameters * 16)
@@ -240,14 +284,31 @@ class NPULinear:
                   "rows": stop - start, "columns": columns, "weight_dtype": self.weight_dtype,
                   "graph_sha256": graph_sha256, "graph_bytes": len(graph),
                   "compiled_bytes": compiled_bytes, "compile_seconds": time.monotonic() - began,
-                  "native_id": identifier}
+                  "native_id": identifier, "operation": "compile"}
+        del graph
         self.compile_seconds += record["compile_seconds"]
         self.models[key] = record
         self.compile_records.append(record)
+        if self.artifact_cache:
+            self._ensure_invoke_room(key, record, additional_bytes=compiled_bytes)
+            code = self.export_code(record)
+            stored = self.artifact_cache.store(name, start, stop, self.weight_dtype, columns, record, code)
+            record["bytecode_sha256"] = stored["bytecode_sha256"]
         while self.cache_budget and len(self.models) > 1 and self._resident_bytes() > self.cache_budget:
             self._free_oldest("actual compiled-code budget", exclude=key)
         print(json.dumps({"event": "npu_compiled", **record}), flush=True)
         return record
+
+    def export_code(self, record):
+        """Export an owned graph's real native bytes; never synthesize weights."""
+        self._write(f"D {record['native_id']}\n".encode())
+        status = self._readline().split()
+        if len(status) != 3 or status[:2] != ["OK", "BYTECODE"]:
+            raise RuntimeError("Native bytecode export failed: " + " ".join(status))
+        size = int(status[2])
+        if size != record["compiled_bytes"] or not 8 <= size <= 2 * 1024 ** 3:
+            raise RuntimeError("Native export byte count does not match compilation")
+        return self._read(size)
 
     def __call__(self, name, activation):
         if self.closed:
@@ -262,6 +323,9 @@ class NPULinear:
         if not np.isfinite(activation).all():
             raise ValueError("Nonfinite activation")
         bank = self.lm_bank_rows if name in ("output.weight", "token_embd.weight") else rows
+        if self.artifact_cache:
+            bank = self.artifact_cache.bank_rows(name) or bank
+        bank = self.matrix_bank_rows.get(name, bank)
         output = np.empty((1, rows), dtype=np.float32)
         activation_max = float(np.max(np.abs(activation)))
         scale = max(activation_max, 1.0)
@@ -318,16 +382,21 @@ class NPULinear:
         return {
             "backend": "native-google-tensor-npu-fc", "weight_dtype": self.weight_dtype,
             "source_gguf": str(self.weights.path), "native_pid": self.process.pid,
-            "compiled_models": len(self.compile_records), "resident_models": len(self.models),
+            "compiled_models": sum(record.get("operation", "compile") == "compile" for record in self.compile_records),
+            "loaded_models": sum(record.get("operation") == "load" for record in self.compile_records),
+            "resident_models": len(self.models),
             "compiled_bytes": self._resident_bytes(),
             "compiled_bytes_total": sum(record["compiled_bytes"] for record in self.compile_records),
             "compile_seconds": self.compile_seconds, "npu_invocations": self.invocations,
+            "load_seconds": self.load_seconds,
             "invoke_seconds": self.invoke_seconds, "matrices": self.compile_records,
             "invocations": self.records, "evictions": self.evictions,
             "cache_budget_bytes": self.cache_budget, "min_free_bytes": self.min_free,
             "native_identity": "SHA256(canonical matrix key + full serialized graph SHA256)",
+            "native_capabilities": self.capabilities,
             "stderr_path": str(self.stderr_path), "native_command": self.command,
-            "cpu_operations": "embedding lookup, RMS normalization, RoPE, attention, KV cache, SiLU, sampling",
+            "cpu_operations": "architecture engine: tokenization, embedding lookup, normalization, RoPE, "
+                              "attention, KV/recurrent state, convolution, elementwise activations, sampling",
             "cpu_fallback": False,
             "activation_scaling": "max(maxabs(x),1); NPU(x/scale) * scale",
         }

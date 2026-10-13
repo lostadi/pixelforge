@@ -11,9 +11,11 @@ by the runner. See the [measured results](benchmarks/20261013-native-huihui/READ
 All attention projections, feed-forward matrices and output-head banks execute
 on the NPU, with no CPU linear fallback. Tokenization, embedding lookup,
 RMSNorm, RoPE, attention, KV cache, SiLU and greedy sampling run on the CPU.
-This is a mixed CPU/NPU pipeline. The code currently validates this 42-layer
-MiniCPM5 checkpoint; Gemma 4 and other Huihui architectures need separate
-implementation and validation.
+This is a mixed CPU/NPU pipeline. The MiniCPM-specific runner described here
+validates this 42-layer checkpoint. The separate
+[general GGUF compiler](tools/arm_npu/GGUF_COMPILER.md) preserves model graphs
+with llama.cpp and has also run Huihui LFM2.5. Other models still need their
+own hardware and numerical validation.
 
 ## Run on this device
 

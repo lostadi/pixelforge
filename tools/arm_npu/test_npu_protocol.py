@@ -11,6 +11,7 @@ import sys
 import tempfile
 import time
 import unittest
+import struct
 
 import numpy as np
 
@@ -36,23 +37,39 @@ def worker(mode):
         time.sleep(60)
         return
     models = {}
+    codes = {}
+    def decoded_graph(data):
+        graph = schema.Model.GetRootAsModel(data, 0)
+        tensor = graph.Subgraphs(0).Tensors(1)
+        shape = tuple(tensor.ShapeAsNumpy())
+        raw = graph.Buffers(tensor.Buffer()).DataAsNumpy()
+        if tensor.Type() == schema.TensorType.INT8:
+            weights = raw.view(np.int8).reshape(shape).astype(np.float32)
+            weights *= tensor.Quantization().ScaleAsNumpy()[:, None]
+        else:
+            weights = raw.view("<f4").reshape(shape)
+        return weights.copy()
     while line := source.readline():
         fields = line.decode().split()
         if fields[0] == "Q":
             break
-        if fields[0] == "C":
-            graph = schema.Model.GetRootAsModel(exact(int(fields[4])), 0)
-            subgraph = graph.Subgraphs(0)
-            tensor = subgraph.Tensors(1)
-            shape = tuple(tensor.ShapeAsNumpy())
-            raw = graph.Buffers(tensor.Buffer()).DataAsNumpy()
-            if tensor.Type() == schema.TensorType.INT8:
-                weights = raw.view(np.int8).reshape(shape).astype(np.float32)
-                weights *= tensor.Quantization().ScaleAsNumpy()[:, None]
-            else:
-                weights = raw.view("<f4").reshape(shape)
-            models[fields[1]] = weights.copy()
+        if fields[0] == "I":
+            sink.write(b"OK CAPABILITIES C R F I D L Q\n" if mode != "old-helper" else b"ERR UNKNOWN_MODEL\n")
+        elif fields[0] == "C":
+            data = exact(int(fields[4]))
+            models[fields[1]] = decoded_graph(data)
+            codes[fields[1]] = (b"\x08\0\0\0DGC0" + struct.pack("<I", len(data)) + data).ljust(750000, b"\0")
             sink.write(f"OK COMPILED {fields[1]} 750000\n".encode())
+        elif fields[0] == "D":
+            code = codes[fields[1]]
+            sink.write(f"OK BYTECODE {len(code)}\n".encode())
+            sink.write(code)
+        elif fields[0] == "L":
+            code = exact(int(fields[4]))
+            length = struct.unpack("<I", code[8:12])[0]
+            models[fields[1]] = decoded_graph(code[12:12+length])
+            codes[fields[1]] = code
+            sink.write(f"OK LOADED {fields[1]} {len(code)}\n".encode())
         elif fields[0] == "R":
             weights = models[fields[1]]
             activation = np.frombuffer(exact(weights.shape[1] * 4), dtype="<f4")[None, :]
@@ -63,6 +80,7 @@ def worker(mode):
             sink.write(output.astype("<f4").tobytes())
         elif fields[0] == "F":
             del models[fields[1]]
+            del codes[fields[1]]
             sink.write(b"OK FREED\n")
         else:
             raise ValueError(fields)
@@ -150,6 +168,13 @@ class ProtocolTests(unittest.TestCase):
         records = list(hook.models.values())
         self.assertEqual(records[0]["graph_sha256"], records[1]["graph_sha256"])
         self.assertNotEqual(records[0]["native_id"], records[1]["native_id"])
+
+    def test_matrix_bank_rows_applies_without_artifact_cache(self):
+        hook = self.backend(cache_mib=0, matrix_bank_rows={"a.weight": 1})
+        result = hook("a.weight", np.ones((1, 2), dtype=np.float32))
+        self.assertEqual(result.shape, (1, 2))
+        self.assertEqual(hook.invocations, 2)
+        self.assertEqual([record["rows"] for record in hook.compile_records], [1, 1])
 
     def test_compile_guard_checks_full_working_set(self):
         from unittest.mock import patch

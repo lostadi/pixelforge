@@ -1,12 +1,17 @@
 // PixelForge native ARM64 compiler/inference pipe, based on official LiteRT APIs.
 // Protocol: C name nin nout tflite_bytes input_sizes... output_sizes...\n + model
+//           L name nin nout bytecode_bytes input_sizes... output_sizes...\n + code
+//           D name\n -> bytecode header + raw code
 //           R name\n + raw inputs; F name\n; Q\n
 // Responses are ASCII lines; successful R is followed by output byte buffers.
 #include "edgetpu_compiler_api.h"
 #include "sb_api.h"
+#include "pipe_protocol.h"
 // Exact declaration from AOSP libs/binder/ndk/include_platform/android/binder_process.h.
 extern "C" void ABinderProcess_startThreadPool(void);
 #include <dlfcn.h>
+#include <signal.h>
+#include <sys/prctl.h>
 #include <unistd.h>
 #include <cstdio>
 #include <cstdlib>
@@ -71,11 +76,12 @@ struct Buffer {
   int status=api.AHardwareBuffer_unlock_fn(ahwb,nullptr);
   return read==bytes && status==0;
  }
- bool write_output(){
+ bool copy_output(std::vector<char>&output){
+  output.resize(bytes);
   void*p=nullptr;if(api.AHardwareBuffer_lock_fn(ahwb,AHARDWAREBUFFER_USAGE_CPU_READ_OFTEN,-1,nullptr,&p)!=0)return false;
-  size_t written=fwrite(p,1,bytes,protocol);
+  memcpy(output.data(),p,bytes);
   int status=api.AHardwareBuffer_unlock_fn(ahwb,nullptr);
-  return written==bytes && status==0;
+  return status==0;
  }
 };
 struct Model {
@@ -150,13 +156,23 @@ struct Model {
   if(graph){if(api.thrGraphDelete_fn(graph)!=0)ok=false;graph=nullptr;}
   // Keep edge-name strings alive through graph deletion; the vendor may retain them.
   inputs.clear();outputs.clear();
-  if(sq_loaded){if(api.thrUnloadSqContainer_fn(context,sq)!=0)ok=false;sq_loaded=false;sq=0;}
+  if(sq_loaded){
+   if(api.thrUnloadSqContainer_fn(context,sq)!=0){
+    // The vendor still owns a reference to code. Do not destroy its owner,
+    // reuse this context, or run destructors after an unsuccessful unload.
+    puts("ERR SQ_UNLOAD");fflush(protocol);std::_Exit(2);
+   }
+   sq_loaded=false;sq=0;
+  }
   return ok;
  }
  bool invoke(){return ensure_inv() && api.thrInvocationContextPrepareForInvoke_fn(inv,false)==0 && api.thrInvocationContextInvokeOnce_fn(inv)==0 && api.thrInvocationContextWait_fn(inv)==0;}
 };
 size_t Model::next_id=0;
 int main(){
+ // A killed broker must not leave its separate native inference process alive.
+ const pid_t parent_pid=getppid();
+ if(parent_pid==1 || prctl(PR_SET_PDEATHSIG,SIGKILL)!=0 || getppid()!=parent_pid)return 3;
  int output_fd=dup(STDOUT_FILENO);if(output_fd<0)return 3;
  if(dup2(STDERR_FILENO,STDOUT_FILENO)<0)return 3;
  protocol=fdopen(output_fd,"wb");if(!protocol)return 3;
@@ -170,41 +186,68 @@ int main(){
  printf("READY PIXELFORGE_NPU_PIPE 1\n");
  std::map<std::string,std::unique_ptr<Model>>models;
  int exit_status=0;
+ bool quit_requested=false;
  char line[65536];
  while(fgets(line,sizeof(line),stdin)){
   if(!strchr(line,'\n')){puts("ERR HEADER_SIZE");exit_status=2;break;}
   std::istringstream s(line);char op=0;s>>op;
-  if(op=='Q'){puts("OK QUIT");break;}
+  if(op=='Q'){
+   if(!pixelforge::HeaderEnded(s)){puts("ERR COMMAND_HEADER");exit_status=2;break;}
+   quit_requested=true;break;
+  }
   std::string name;s>>name;if(name.empty()||name.size()>128){puts("ERR NAME");exit_status=2;break;}
+  if((op=='R'||op=='D'||op=='F'||op=='I')&&!pixelforge::HeaderEnded(s)){puts("ERR COMMAND_HEADER");exit_status=2;break;}
   if(op=='F'){models.erase(name);puts("OK FREED");continue;}
-  if(op=='I'){auto it=models.find(name);if(it==models.end())puts("ERR UNKNOWN_MODEL");else printf("OK INFO %zu %d\n",it->second->code.size(),it->second->inv?1:0);continue;}
-  if(op=='C'){
-   size_t ni=0,no=0,n=0;s>>ni>>no>>n;
-   if(!s || ni==0||ni>512||no==0||no>512||n==0||n>(size_t)2*1024*1024*1024){puts("ERR COMPILE_HEADER");exit_status=2;break;}
-   std::vector<size_t>ins(ni),outs(no);bool valid=true;
-   for(auto&v:ins){s>>v;if(!s||v==0||v>1024*1024*1024)valid=false;}
-   for(auto&v:outs){s>>v;if(!s||v==0||v>1024*1024*1024)valid=false;}
-   if(!valid){puts("ERR BUFFER_HEADER");exit_status=2;break;}
-   std::vector<char>flatbuffer(n);if(fread(flatbuffer.data(),1,n,stdin)!=n){puts("ERR MODEL_INPUT");exit_status=2;break;}
+  if(op=='I'){
+   if(name=="CAPABILITIES")puts("OK CAPABILITIES C R F I D L Q");
+   else{auto it=models.find(name);if(it==models.end())puts("ERR UNKNOWN_MODEL");else printf("OK INFO %zu %d\n",it->second->code.size(),it->second->inv?1:0);}
+   continue;
+  }
+  if(op=='D'){
+   auto it=models.find(name);if(it==models.end()){puts("ERR UNKNOWN_MODEL");exit_status=2;break;}
+   const auto&code=it->second->code;
+   printf("OK BYTECODE %zu\n",code.size());
+   if(fwrite(code.data(),1,code.size(),protocol)!=code.size()){exit_status=2;break;}
+   continue;
+  }
+  if(op=='C'||op=='L'){
+   pixelforge::ModelHeader header;
+   auto status=pixelforge::ReadModelHeader(s,header);
+   if(status==pixelforge::HeaderStatus::kModel){puts(op=='C'?"ERR COMPILE_HEADER":"ERR LOAD_HEADER");exit_status=2;break;}
+   if(status!=pixelforge::HeaderStatus::kOk){puts("ERR BUFFER_HEADER");exit_status=2;break;}
+   std::vector<char>payload(header.payload_bytes);
+   if(fread(payload.data(),1,payload.size(),stdin)!=payload.size()){puts(op=='C'?"ERR MODEL_INPUT":"ERR BYTECODE_INPUT");exit_status=2;break;}
    models.erase(name);
    auto m=std::make_unique<Model>();
-   if(!m->compile(flatbuffer)){puts("ERR COMPILE");continue;}
-   flatbuffer.clear();flatbuffer.shrink_to_fit();
-   if(!m->make(ins,outs)){puts("ERR MODEL_LOAD");continue;}
+   if(op=='C'){
+    if(!m->compile(payload)){puts("ERR COMPILE");continue;}
+    payload.clear();payload.shrink_to_fit();
+   }else{
+    if(!pixelforge::IsDgc0(payload)){puts("ERR BYTECODE_FORMAT");continue;}
+    m->code=std::move(payload);
+   }
+   if(!m->make(header.input_bytes,header.output_bytes)){puts("ERR MODEL_LOAD");continue;}
    size_t bytes=m->code.size();
-   models[name]=std::move(m);printf("OK COMPILED %s %zu\n",name.c_str(),bytes);
+   models[name]=std::move(m);printf("OK %s %s %zu\n",op=='C'?"COMPILED":"LOADED",name.c_str(),bytes);
   }else if(op=='R'){
    auto it=models.find(name);if(it==models.end()){puts("ERR UNKNOWN_MODEL");exit_status=2;break;}
    Model&m=*it->second;if(!m.load_runtime()){puts("ERR MODEL_RELOAD");exit_status=2;break;}
    bool ok=true;for(auto&b:m.inputs)if(!b->read_input()){ok=false;break;}
    if(!ok){puts("ERR TENSOR_INPUT");exit_status=2;break;}
    if(!m.invoke()){puts("ERR INVOKE");exit_status=2;break;}
-   size_t total=0;for(auto&b:m.outputs)total+=b->bytes;printf("OK OUTPUT %zu %zu\n",m.outputs.size(),total);
-   for(auto&b:m.outputs)if(!b->write_output())ok=false;
-   if(!m.drop_runtime())ok=false;
+   size_t total=0;
+   std::vector<std::vector<char>>result;
+   for(auto&b:m.outputs){total+=b->bytes;result.emplace_back();if(!b->copy_output(result.back())){ok=false;break;}}
+   if(!ok){puts("ERR OUTPUT_BUFFER");exit_status=2;break;}
+   if(!m.drop_runtime()){puts("ERR RUNTIME_CLEANUP");exit_status=2;break;}
+   printf("OK OUTPUT %zu %zu\n",result.size(),total);
+   for(const auto&bytes:result)if(fwrite(bytes.data(),1,bytes.size(),protocol)!=bytes.size())ok=false;
    if(!ok){exit_status=2;break;}
   }else {puts("ERR COMMAND");exit_status=2;break;}
  }
  if(ferror(stdin))exit_status=2;
- models.clear();api.thrContextDelete_fn(context);return exit_status;
+ for(auto&model:models)if(!model.second->drop_runtime())exit_status=2;
+ models.clear();if(api.thrContextDelete_fn(context)!=0)exit_status=2;
+ if(quit_requested)puts(exit_status==0?"OK QUIT":"ERR SHUTDOWN_CLEANUP");
+ return exit_status;
 }
