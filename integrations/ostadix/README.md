@@ -71,7 +71,9 @@ owned worker processes.
 ## Sources and rebuilding
 
 The integration sources, builder, worker, tests, and full usage instructions
-are in [lostadi/ostadix-BM/tools/pixelforge-npu](https://github.com/lostadi/ostadix-BM/tree/2441ba99333e68487cd79405a1a94be58f78560a/tools/pixelforge-npu).
+are in the local [tools directory](tools/). These commands assume your current
+directory is `integrations/ostadix`. The external ostadix-BM checkout supplies
+the O evaluator and backends; the PixelForge adapter sources remain here.
 The underlying compiler sources are in [tools/arm_npu](../../tools/arm_npu).
 
 To rebuild, select a compiler archive matching the builder's verified release
@@ -79,7 +81,7 @@ pin and choose fresh output and receipt paths:
 
 ```sh
 export O_LANG_ROOT=/path/to/your/ostadix-BM
-python3 "$O_LANG_ROOT/tools/pixelforge-npu/build_integrated.py" \
+python3 ./tools/build_integrated.py \
   --archive /path/to/pixelforge-gguf-compiler.run \
   --output ./pixelforge-npu-new.O
 ```
@@ -93,7 +95,7 @@ verified kit, numeric Python environment, and synthetic GGUF smaller than
 4 MiB, repeat its read-only launcher and process cleanup checks:
 
 ```sh
-python3 "$O_LANG_ROOT/tools/pixelforge-npu/stress_integrated.py" \
+python3 ./tools/stress_integrated.py \
   --artifact ./pixelforge-npu.O --kit-dir /path/to/existing/kit \
   --numeric-python /path/to/existing/venv/bin/python \
   --model /path/to/tiny-synthetic.gguf --report /tmp/fresh-launcher-stress.json
@@ -102,6 +104,14 @@ python3 "$O_LANG_ROOT/tools/pixelforge-npu/stress_integrated.py" \
 The harness performs no installation or NPU inference. The committed
 [validation report](../../benchmarks/20261013-stress/VALIDATION.json) separates
 these software checks from the measured hardware runs.
+
+Run the integration source tests on Linux with Python and pidfd support:
+
+```sh
+python3 -m unittest discover -s ./tools -p 'test_*.py'
+```
+
+These tests use software fixtures and owned subprocesses without NPU calls.
 
 ## License and provenance
 
@@ -115,3 +125,7 @@ execution mechanism, and prerequisites. The compiler kit carries published
 runtime asset pins and upstream provenance. Consult the release's accompanying
 validation evidence for the commands actually tested; source recognition and
 packaging integrity alone do not establish numerical correctness on hardware.
+
+[The original validation record](tools/VALIDATION.json) retains the paths and
+hashes from the tested build. [Relocation validation](tools/RELOCATION_VALIDATION.json)
+records the source move into PixelForge and checks the relocated tools.

@@ -12,15 +12,19 @@
     "compatible rooted Android Tensor vendor runtime",
     "user-supplied GGUF"
   ],
-  "integration_source_repository": "https://github.com/lostadi/ostadix-BM",
-  "integration_source_directory": "tools/pixelforge-npu",
+  "integration_source_repository": "https://github.com/lostadi/pixelforge",
+  "integration_source_directory": "integrations/ostadix/tools",
   "integration_source_sha256": {
     "bootstrap.py": "25380990328c9b299e17630175243e6b50778967b4e16459f74097310f9bcb26",
     "build_integrated.py": "93ad2333874f693b4e64c9ad3889db64c8a696dfc1134bb054831954b3f82db7",
     "controller.py": "286ed909d1850b111c08b82554a725a9bd568b5aff2b42a8cb3bba7637c0150c",
     "worker.py": "e8775c17d1a843b2a4cff8c61e8f33a5c5e6f8f681e16a1c15a72b35b9f8bb28"
   },
-  "integration_source_commit": "2441ba99333e68487cd79405a1a94be58f78560a",
-  "integration_source_url": "https://github.com/lostadi/ostadix-BM/tree/2441ba99333e68487cd79405a1a94be58f78560a/tools/pixelforge-npu",
-  "compiler_archive_release": "https://github.com/lostadi/pixelforge/releases/tag/gguf-compiler-stress-20261013"
+  "integration_source_url": "https://github.com/lostadi/pixelforge/tree/main/integrations/ostadix/tools",
+  "compiler_archive_release": "https://github.com/lostadi/pixelforge/releases/tag/gguf-compiler-stress-20261013",
+  "build_source_repository": "https://github.com/lostadi/ostadix-BM",
+  "build_source_commit": "2441ba99333e68487cd79405a1a94be58f78560a",
+  "build_source_url": "https://github.com/lostadi/ostadix-BM/tree/2441ba99333e68487cd79405a1a94be58f78560a/tools/pixelforge-npu",
+  "build_source_directory": "tools/pixelforge-npu",
+  "source_relocation_note": "The unchanged builder/runtime source now lives in PixelForge. Build-source fields retain the provenance of the already-tested artifact."
 }
