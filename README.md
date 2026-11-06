@@ -1,3 +1,47 @@
+![PixelForge](.github/assets/portfolio-banner.svg)
+
+# PixelForge
+
+**A phone-sized systems lab for local inference.**
+
+I built PixelForge around the Pixel 10 Pro: local model services, Android integration, resident NPU execution, and the tooling needed to understand what actually ran.
+
+There are several paths here. The captured Gemini Nano integration, the LiteRT-LM resident host, and the GGUF matrix compiler have different dependencies and evidence. Keeping those paths explicit is part of the project.
+
+## Start here
+
+Use [the source map](source/README.md) to navigate the captured integration. For the GGUF path, start with [the compiler guide](tools/arm_npu/GGUF_COMPILER.md).
+
+The source map lists tests that can exercise service and protocol behavior without model weights. Hardware execution requires the matching Android vendor services, runtime artifacts, and model assets; a desktop checkout alone does not supply them.
+
+## In the source
+
+| File | Responsibility |
+| --- | --- |
+| [source/ostadix-voice/local_runtime.py](source/ostadix-voice/local_runtime.py) | Private local socket, job queue, cancellation, and backend selection |
+| [source/ostadix-voice/npu_runtime.py](source/ostadix-voice/npu_runtime.py) | Artifact checks and supervised resident NPU protocol |
+| [source/ostadix-voice/runtime/npu/resident.c](source/ostadix-voice/runtime/npu/resident.c) | LiteRT-LM C API host requesting the NPU backend |
+| [tools/arm_npu/compile_gguf.py](tools/arm_npu/compile_gguf.py) | GGUF matrix selection, disk planning, persistent native artifacts |
+| [tools/arm_npu/test_compiled_model.py](tools/arm_npu/test_compiled_model.py) | Compiled artifact behavior tests |
+| [source/OSTADIX/apps/aicore-ostadix-extension/README.md](source/OSTADIX/apps/aicore-ostadix-extension/README.md) | Android Nano integration map |
+
+## Scope
+
+An NPU matrix artifact is not a complete language-model architecture. The GGUF path delegates the forward graph to its architecture engine; attention, normalization, sampling, and other operations can remain on CPU. The LiteRT host also permits auxiliary CPU work.
+
+Historical benchmark and capture records are retained with their context. This README does not turn those records into a new device test or make a performance claim across models or phones. Models, private addons, signing material, and vendor binaries are separate from the reviewable source.
+
+## Authorship and licenses
+
+My integration sits on upstream LiteRT, llama.cpp/ggml, Ostadix, and Android components. Keep their notices and source obligations: [ggml notice](tools/arm_npu/LICENSE.ggml), [LiteRT notice](tools/arm_npu/LICENSE.litert), and [Ostadix license](source/OSTADIX/LICENSE).
+
+---
+
+<details>
+<summary>Previous technical documentation</summary>
+
+This material is retained from the preceding source snapshot. It may include historical names, setup assumptions, experimental claims, and dated results. The project scope above describes what is included here; retaining a result is not a new validation run.
+
 # Ostadix Pixel 10 Pro integration snapshot
 
 This repository exposes the recovered Ostadix/Gemini Nano integration and
@@ -172,3 +216,6 @@ format, including its unsigned-short byte-array length, documented in the
 [AOSP parser source](https://android.googlesource.com/platform/frameworks/libs/modules-utils/+/refs/heads/main/java/com/android/modules/utils/BinaryXmlPullParser.java).
 It reads just the package and integration settings inventory; it does not
 restore Android's global package/settings databases.
+
+
+</details>
